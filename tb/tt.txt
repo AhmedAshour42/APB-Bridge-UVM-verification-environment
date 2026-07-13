@@ -1,0 +1,1414 @@
+`ifndef APB_CONFIG_SV
+`define APB_CONFIG_SV
+
+class apb_config extends uvm_component;
+
+    // -------------------------------------------------------------------------
+    // UVM Macros
+    // -------------------------------------------------------------------------
+    `uvm_component_utils(apb_config)
+
+    // -------------------------------------------------------------------------
+    // Local Fields
+    // -------------------------------------------------------------------------
+    local vif_if                   vif;
+    local bit                      has_checks;
+    local bit                      has_coverage;
+    local uvm_active_passive_enum  active_passive;
+
+    // Number of clock cycles after which an APB transfer is considered
+    // stuck and an error is triggered
+    local int unsigned             stuck_threshold;
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+    function new(string name = "apb_config", uvm_component parent = null);
+        super.new(name, parent);
+        active_passive  = UVM_ACTIVE;
+        has_coverage    = 1'b1;
+        has_checks      = 1'b1;
+        stuck_threshold = 5;
+    endfunction : new
+
+    // -------------------------------------------------------------------------
+    // Virtual Interface: Getter
+    // -------------------------------------------------------------------------
+    virtual function vif_if get_vif();
+        return vif;
+    endfunction : get_vif
+
+    // -------------------------------------------------------------------------
+    // Virtual Interface: Setter
+    // -------------------------------------------------------------------------
+    virtual function void set_vif(vif_if value);
+        if (vif == null) begin
+            vif = value;
+            set_has_checks(get_has_checks());
+        end
+        else begin
+            `uvm_fatal("CONFIG_ERR", "Trying to set the APB virtual interface more than once")
+        end
+    endfunction : set_vif
+
+    // -------------------------------------------------------------------------
+    // Active/Passive: Getter
+    // -------------------------------------------------------------------------
+    virtual function uvm_active_passive_enum get_active_passive();
+        return active_passive;
+    endfunction : get_active_passive
+
+    // -------------------------------------------------------------------------
+    // Active/Passive: Setter
+    // -------------------------------------------------------------------------
+    virtual function void set_active_passive(uvm_active_passive_enum value);
+        active_passive = value;
+    endfunction : set_active_passive
+
+    // -------------------------------------------------------------------------
+    // Coverage: Getter
+    // -------------------------------------------------------------------------
+    virtual function bit get_has_coverage();
+        return has_coverage;
+    endfunction : get_has_coverage
+
+    // -------------------------------------------------------------------------
+    // Coverage: Setter
+    // -------------------------------------------------------------------------
+    virtual function void set_has_coverage(bit value);
+        has_coverage = value;
+    endfunction : set_has_coverage
+
+    // -------------------------------------------------------------------------
+    // Checks: Getter
+    // -------------------------------------------------------------------------
+    virtual function bit get_has_checks();
+        return has_checks;
+    endfunction : get_has_checks
+
+    // -------------------------------------------------------------------------
+    // Checks: Setter
+    // -------------------------------------------------------------------------
+    virtual function void set_has_checks(bit value);
+        has_checks = value;
+
+        if (vif != null) begin
+            vif.has_checks = has_checks;
+        end
+    endfunction : set_has_checks
+
+    // -------------------------------------------------------------------------
+    // Stuck Threshold: Getter
+    // -------------------------------------------------------------------------
+    virtual function int unsigned get_stuck_threshold();
+        return stuck_threshold;
+    endfunction : get_stuck_threshold
+
+    // -------------------------------------------------------------------------
+    // Stuck Threshold: Setter
+    // -------------------------------------------------------------------------
+    virtual function void set_stuck_threshold(int unsigned value);
+        if (value <= 2) begin
+            `uvm_error("CONFIG_ERR", $sformatf("Tried to set stuck_threshold to %0d, but minimum APB transfer length is 2", value))
+        end
+        stuck_threshold = value;
+    endfunction : set_stuck_threshold
+
+    // -------------------------------------------------------------------------
+    // UVM Phases
+    // -------------------------------------------------------------------------
+    virtual function void start_of_simulation_phase(uvm_phase phase);
+        super.start_of_simulation_phase(phase);
+
+        if (get_vif() == null) begin
+            `uvm_fatal("CONFIG_ERR", "APB virtual interface not configured at 'start_of_simulation' phase")
+        end
+        else begin
+            `uvm_info("APB_CONFIG", "APB virtual interface configured at 'start_of_simulation' phase", UVM_DEBUG)
+        end
+    endfunction : start_of_simulation_phase
+
+    // -------------------------------------------------------------------------
+    // Run Phase: Monitor has_checks integrity
+    // -------------------------------------------------------------------------
+    virtual task run_phase(uvm_phase phase);
+        forever begin
+            @(vif.has_checks);
+
+            if (vif.has_checks != get_has_checks()) begin
+                `uvm_error("CONFIG_ERR", $sformatf("Cannot change 'has_checks' from APB interface directly - use %s.set_has_checks()", get_full_name()))
+            end
+        end
+    endtask : run_phase
+
+    // -------------------------------------------------------------------------
+    // Reset Tasks
+    // -------------------------------------------------------------------------
+    virtual task wait_reset_start();
+        if (vif.preset_n !== 0) begin
+            @(negedge vif.preset_n);
+        end
+    endtask : wait_reset_start
+
+    virtual task wait_reset_end();
+        while (vif.preset_n == 0) begin
+            @(posedge vif.pclk);
+        end
+    endtask : wait_reset_end
+
+endclass : apb_config
+
+`endif // APB_CONFIG_SV
+`ifndef APB_INTERFACE
+`define APB_INTERFACE
+
+`ifndef APB_MAX_DATA_WIDTH
+    `define APB_MAX_DATA_WIDTH 8
+`endif
+
+`ifndef APB_MAX_ADDR_WIDTH
+    `define APB_MAX_ADDR_WIDTH 8
+`endif
+
+interface apb_if (input logic pclk);
+
+    // Signals
+    logic                           preset_n;
+    logic                           psel;
+    logic                           penable;
+    logic                           pwrite;
+    logic [`APB_MAX_ADDR_WIDTH-1:0] paddr;
+    logic [`APB_MAX_DATA_WIDTH-1:0] pwdata;
+    logic [`APB_MAX_DATA_WIDTH-1:0] prdata;
+    logic                           pready;
+    logic                           pslverr;
+
+    //Switch to enable checks
+    bit has_checks;
+
+    initial begin
+      has_checks = 1;
+    end
+
+    // ============================================================
+    // CLOCKING BLOCK: DRIVER — Drives signals on posedge pclk
+    // ============================================================
+    clocking drv_cb @(posedge pclk);
+          default input #1 output #1;
+        output preset_n;
+        output psel;
+        output penable;
+        output pwrite;
+        output paddr;
+        output pwdata;
+        input  prdata;
+        input  pready;
+        input  pslverr;
+    endclocking
+
+    // ============================================================
+    // CLOCKING BLOCK: MONITOR — Samples signals on posedge pclk
+    // ============================================================
+    clocking mon_cb @(posedge pclk);
+      default input #0;
+        input preset_n;
+        input psel;
+        input penable;
+        input pwrite;
+        input paddr;
+        input pwdata;
+        input prdata;
+        input pready;
+        input pslverr;
+    endclocking
+
+    // ============================================================
+    // MODPORTS
+    // ============================================================
+    modport driver  (clocking drv_cb);
+    modport monitor (clocking mon_cb);
+
+endinterface
+`endif // APB_INTERFACE
+`ifndef APB_AGENT_SV
+`define APB_AGENT_SV
+
+class apb_agent extends uvm_agent implements apb_reset_handler;
+
+    // -------------------------------------------------------------------------
+    // Handles
+    // -------------------------------------------------------------------------
+    apb_config    agent_config;
+     apb_sequencer sequencer;
+    apb_driver    driver;
+
+     apb_monitor   monitor;
+    // apb_coverage  coverage;
+
+    // -------------------------------------------------------------------------
+    // UVM Macros
+    // -------------------------------------------------------------------------
+    `uvm_component_utils(apb_agent)
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+    function new(string name = "apb_agent", uvm_component parent = null);
+        super.new(name, parent);
+    endfunction : new
+
+    // -------------------------------------------------------------------------
+    // Build Phase
+    // -------------------------------------------------------------------------
+    virtual function void build_phase(uvm_phase phase);
+        super.build_phase(phase);
+
+        agent_config = apb_config::type_id::create("agent_config", this);
+        monitor = apb_monitor::type_id::create("monitor", this);
+
+        // if (agent_config.get_has_coverage()) begin
+        //     coverage = apb_coverage::type_id::create("coverage", this);
+        // end
+
+        if (agent_config.get_active_passive() == UVM_ACTIVE) begin
+            driver    = apb_driver::type_id::create("driver", this);
+            sequencer = apb_sequencer::type_id::create("sequencer", this);
+        end
+    endfunction : build_phase
+
+    // -------------------------------------------------------------------------
+    // Connect Phase
+    // -------------------------------------------------------------------------
+    virtual function void connect_phase(uvm_phase phase);
+        vif_if vif;
+        string vif_name = "vif";
+
+        super.connect_phase(phase);
+
+        if (!uvm_config_db#(vif_if)::get(this, "", vif_name, vif)) begin
+            `uvm_fatal("APB_NO_VIF", $sformatf("Could not get APB virtual interface \"%s\" from config_db", vif_name))
+        end
+        else begin
+            agent_config.set_vif(vif);
+        end
+
+         monitor.agent_config = agent_config;
+
+        // if (agent_config.get_has_coverage()) begin
+        //     coverage.agent_config = agent_config;
+        //     monitor.output_port.connect(coverage.port_item);
+        // end
+
+        if (agent_config.get_active_passive() == UVM_ACTIVE) begin
+            driver.seq_item_port.connect(sequencer.seq_item_export);
+            driver.agent_config = agent_config;
+        end
+    endfunction : connect_phase
+
+    // -------------------------------------------------------------------------
+    // Run Phase: Reset Monitor Loop
+    // -------------------------------------------------------------------------
+    virtual task run_phase(uvm_phase phase);
+        forever begin
+            wait_reset_start();   // Block until preset_n goes LOW
+            handle_reset(phase);  // Reset all reset-capable children
+            wait_reset_end();     // Block until preset_n goes HIGH
+        end
+    endtask : run_phase
+
+    // -------------------------------------------------------------------------
+    // Reset Tasks
+    // -------------------------------------------------------------------------
+    protected virtual task wait_reset_start();
+        agent_config.wait_reset_start();
+    endtask : wait_reset_start
+
+    protected virtual task wait_reset_end();
+        agent_config.wait_reset_end();
+    endtask : wait_reset_end
+
+    // -------------------------------------------------------------------------
+    // Reset Handler: Propagates to all children implementing apb_reset_handler
+    // -------------------------------------------------------------------------
+    virtual function void handle_reset(uvm_phase phase);
+        uvm_component children[$];
+
+        get_children(children);
+
+        foreach (children[idx]) begin
+            apb_reset_handler reset_handler;
+
+            if ($cast(reset_handler, children[idx])) begin
+                reset_handler.handle_reset(phase);
+                `uvm_info("APB_AGENT", $sformatf("Called handle_reset on %s", children[idx].get_name()), UVM_LOW)
+            end
+        end
+    endfunction : handle_reset
+
+endclass : apb_agent
+
+`endif // APB_AGENT_SV
+
+`ifndef ALGN_TEST_BASE_SV
+  `define ALGN_TEST_BASE_SV
+
+  class apb_test_base extends uvm_test;
+
+    //Environment instance
+   apb_env env;
+
+    `uvm_component_utils(apb_test_base)
+
+    function new(string name = "", uvm_component parent);
+      super.new(name, parent);
+    endfunction
+
+    virtual function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+
+      env = apb_env::type_id::create("env", this);
+    endfunction
+
+  endclass
+
+`endif
+`ifndef APB_DRIVER_SV
+`define APB_DRIVER_SV
+
+class apb_driver extends uvm_driver#(.REQ(item_drv)) implements apb_reset_handler;
+
+    // -------------------------------------------------------------------------
+    // Handles
+    // -------------------------------------------------------------------------
+    apb_config agent_config;
+    protected process process_drive;
+
+    // -------------------------------------------------------------------------
+    // UVM Macros
+    // -------------------------------------------------------------------------
+    `uvm_component_utils(apb_driver)
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+    function new(string name = "apb_driver", uvm_component parent = null);
+        super.new(name, parent);
+    endfunction : new
+
+    // -------------------------------------------------------------------------
+    // Run Phase
+    // -------------------------------------------------------------------------
+// In apb_driver.run_phase()
+virtual task run_phase(uvm_phase phase);
+    forever begin
+        `uvm_info("APB_DRV", "Waiting for reset to finish...", UVM_MEDIUM)
+        wait_reset_end();
+        `uvm_info("APB_DRV", "Reset ended, starting transactions", UVM_MEDIUM)
+        drive_all_transactions();
+    end
+    endtask : run_phase
+
+    // -------------------------------------------------------------------------
+    // Drive All Transactions
+    // -------------------------------------------------------------------------
+    protected virtual task drive_all_transactions();
+        process_drive = process::self();  // Save handle for kill() during reset
+
+        forever begin
+            item_drv item;
+
+            // Get item from sequencer
+            seq_item_port.get_next_item(item);
+
+            `uvm_info("APB_DRV", $sformatf("Driving: %s", item.convert2string()), UVM_LOW)
+
+            // Drive item on bus
+            drive_one_item(item);
+
+            // Tell sequencer we're done
+            seq_item_port.item_done();
+        end
+    endtask : drive_all_transactions
+
+    // -------------------------------------------------------------------------
+    // Drive One Item
+    // -------------------------------------------------------------------------
+    protected virtual task drive_one_item(item_drv item);
+        vif_if vif = agent_config.get_vif();
+
+        // Pre-drive delay
+        repeat (item.pre_drive_delay) @(vif.drv_cb);
+
+        // Setup phase
+        vif.drv_cb.psel    <= 1'b1;
+        vif.drv_cb.pwrite  <= bit'(item.dir);
+        vif.drv_cb.paddr   <= item.address;
+        vif.drv_cb.penable <= 1'b0;
+
+        if (item.dir == APB_WRITE) begin
+            vif.drv_cb.pwdata <= item.data;
+        end
+
+        // Access phase
+        @(vif.drv_cb);
+        vif.drv_cb.penable <= 1'b1;
+
+        // Wait for pready
+        while (vif.drv_cb.pready !== 1'b1) begin
+            @(vif.drv_cb);
+        end
+
+        // Complete: Deassert all signals
+        vif.drv_cb.psel    <= 1'b0;
+        vif.drv_cb.penable <= 1'b0;
+        vif.drv_cb.pwrite  <= 1'b0;
+        vif.drv_cb.paddr   <= '0;
+        vif.drv_cb.pwdata  <= '0;
+
+        // Post-drive delay
+        repeat (item.post_drive_delay) @(vif.drv_cb);
+    endtask : drive_one_item
+
+    // -------------------------------------------------------------------------
+    // Reset Tasks
+    // -------------------------------------------------------------------------
+    protected virtual task wait_reset_start();
+        agent_config.wait_reset_start();
+    endtask : wait_reset_start
+
+    protected virtual task wait_reset_end();
+        agent_config.wait_reset_end();
+    endtask : wait_reset_end
+
+    // -------------------------------------------------------------------------
+    // Handle Reset
+    // -------------------------------------------------------------------------
+    virtual function void handle_reset(uvm_phase phase);
+        vif_if vif = agent_config.get_vif();
+
+        // Kill the driving process
+        if (process_drive != null) begin
+            process_drive.kill();
+            process_drive = null;
+        end
+
+        // Zero all APB signals
+        vif.drv_cb.psel    <= 1'b0;
+        vif.drv_cb.penable <= 1'b0;
+        vif.drv_cb.pwrite  <= 1'b0;
+        vif.drv_cb.paddr   <= '0;
+        vif.drv_cb.pwdata  <= '0;
+    endfunction : handle_reset
+
+endclass : apb_driver
+
+`endif // APB_DRIVER_SV
+///////////////////////////////////////////////////////////////////////////////
+// File:         algn_env.sv
+// Description:  Aligner verification environment
+///////////////////////////////////////////////////////////////////////////////
+`ifndef ALGN_ENV_SV
+  `define ALGN_ENV_SV
+
+  class apb_env extends uvm_env;
+
+    //APB agent handler
+    apb_agent apb_agent_h;
+
+    // ADD THIS - Virtual sequencer handler
+    apb_virtual_sequencer virtual_seqr;
+
+    `uvm_component_utils(apb_env)
+
+    function new(string name = "", uvm_component parent);
+      super.new(name, parent);
+    endfunction
+
+    virtual function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+
+      apb_agent_h = apb_agent::type_id::create("apb_agent_h", this);
+
+      // ADD THIS - Create virtual sequencer
+      virtual_seqr = apb_virtual_sequencer::type_id::create("virtual_seqr", this);
+    endfunction
+
+    // ADD THIS - Connect phase
+    virtual function void connect_phase(uvm_phase phase);
+      super.connect_phase(phase);
+
+      // Connect APB sequencer to virtual sequencer
+      virtual_seqr.apb_seqr = apb_agent_h.sequencer;
+    endfunction
+
+  endclass
+
+`endif
+`ifndef APB_MONITOR_SV
+`define APB_MONITOR_SV
+
+class apb_monitor extends uvm_monitor implements apb_reset_handler;
+
+    // -------------------------------------------------------------------------
+    // Handles
+    // -------------------------------------------------------------------------
+    apb_config agent_config;
+    uvm_analysis_port#(item_mon) output_port;
+    protected process process_collect;
+
+    // -------------------------------------------------------------------------
+    // UVM Macros
+    // -------------------------------------------------------------------------
+    `uvm_component_utils(apb_monitor)
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+    function new(string name = "apb_monitor", uvm_component parent = null);
+        super.new(name, parent);
+        output_port = new("output_port", this);
+    endfunction : new
+
+    // -------------------------------------------------------------------------
+    // Run Phase
+    // -------------------------------------------------------------------------
+    virtual task run_phase(uvm_phase phase);
+        forever begin
+            wait_reset_end();
+            collect_all();
+        end
+    endtask : run_phase
+
+    // -------------------------------------------------------------------------
+    // Collect All Transactions
+    // -------------------------------------------------------------------------
+    protected virtual task collect_all();
+        process_collect = process::self();
+
+        forever begin
+            item_mon item;
+            vif_if vif = agent_config.get_vif();
+
+            item = item_mon::type_id::create("item");
+            item.prev_item_delay = 0;
+
+            // Wait for transfer start (psel=1)
+            while (vif.mon_cb.psel !== 1'b1) begin
+                @(vif.mon_cb);
+                item.prev_item_delay++;
+            end
+
+            `uvm_info("MON_START", $sformatf("Transaction START | PSEL=1 | prev_item_delay=%0d",
+                      item.prev_item_delay), UVM_MEDIUM)
+
+            // Capture setup phase
+            item.address = vif.mon_cb.paddr;
+            item.dir     = Direction'(vif.mon_cb.pwrite);
+            item.length  = 1;
+
+            `uvm_info("MON_SETUP", $sformatf("SETUP phase | addr=0x%0h | dir=%s",
+                      item.address, item.dir.name()), UVM_MEDIUM)
+
+            // Move to access phase
+            @(vif.mon_cb);
+            item.length++;
+
+            // Capture write data
+            if (item.dir == APB_WRITE) begin
+                item.data = vif.mon_cb.pwdata;
+                `uvm_info("MON_WDATA", $sformatf("WRITE data captured | pwdata=0x%0h",
+                          item.data), UVM_MEDIUM)
+            end
+
+            // Wait for pready
+            while (vif.mon_cb.pready !== 1'b1) begin
+                @(vif.mon_cb);
+                item.length++;
+
+                `uvm_info("MON_WAIT", $sformatf("Waiting for PREADY | length=%0d",
+                          item.length), UVM_HIGH)
+
+                // Stuck check
+                if (agent_config.get_has_checks()) begin
+                    if (item.length >= agent_config.get_stuck_threshold()) begin
+                        `uvm_error("STUCK", $sformatf("Transfer stuck for %0d cycles (threshold=%0d)",
+                                  item.length, agent_config.get_stuck_threshold()))
+                    end
+                end
+            end
+
+            // Capture response
+            item.response = Response'(vif.mon_cb.pslverr);
+            `uvm_info("MON_RESP", $sformatf("PREADY=1 | response=%s | pslverr=%b",
+                      item.response.name(), vif.mon_cb.pslverr), UVM_MEDIUM)
+
+            // Capture read data
+            if (item.dir == APB_READ) begin
+                item.data = vif.mon_cb.prdata;
+                `uvm_info("MON_RDATA", $sformatf("READ data captured | prdata=0x%0h",
+                          item.data), UVM_MEDIUM)
+            end
+
+            // Send to scoreboard/coverage
+            output_port.write(item);
+
+            `uvm_info("MON_DONE", $sformatf("Transaction DONE | %s", item.convert2string()), UVM_LOW)
+
+            // Wait for psel to drop
+            @(vif.mon_cb);
+               @(vif.mon_cb);
+        end
+    endtask : collect_all
+
+    // -------------------------------------------------------------------------
+    // Reset Tasks
+    // -------------------------------------------------------------------------
+    protected virtual task wait_reset_end();
+        agent_config.wait_reset_end();
+    endtask : wait_reset_end
+
+    // -------------------------------------------------------------------------
+    // Handle Reset
+    // -------------------------------------------------------------------------
+    virtual function void handle_reset(uvm_phase phase);
+        `uvm_info("MON_RESET", "Reset detected - killing collection process", UVM_LOW)
+        if (process_collect != null) begin
+            process_collect.kill();
+            process_collect = null;
+        end
+    endfunction : handle_reset
+
+endclass : apb_monitor
+
+`endif // APB_MONITOR_SV
+`ifndef APB_PKG
+`define APB_PKG
+
+
+package apb_pkg;
+
+    // -------------------------------------------------------------------------
+    // UVM Imports & Macros
+    // -------------------------------------------------------------------------
+    import uvm_pkg::*;
+    `include "uvm_macros.svh"
+
+    // -------------------------------------------------------------------------
+    // Package Includes
+    // -------------------------------------------------------------------------
+    // Types must be included before components that use them
+    `include "apb_types.sv"
+     `include "apb_reset_handler.sv"
+    `include "item_base.sv"
+    `include "item_drv.sv"
+    `include "item_mon.sv"
+    `include "abp_config.sv"
+    `include "apb_driver.sv"
+    `include "apb_mon.sv"
+       `include "apb_sequencer.sv"
+       `include "apb_agent.sv"
+       `include "apb_env.sv"
+       `include "apb_sequences.sv"
+       `include "apb_base_test.sv"
+        `include "apb_test_reg_access.sv"
+
+
+
+
+
+    // Interface is typically included in the top-level testbench, not the pkg
+    // `include "apb_if.sv"
+
+endpackage : apb_pkg
+
+`endif // APB_PKG
+///////////////////////////////////////////////////////////////////////////////
+
+///////////////////////////////////////////////////////////////////////////////
+
+`ifndef  APB_RESET_HANDLER_SV
+  `define  APB_RESET_HANDLER_SV
+
+  interface class  apb_reset_handler;
+
+    //Function to handle the reset
+    pure virtual function void handle_reset(uvm_phase phase);
+
+  endclass
+
+`endif
+///////////////////////////////////////////////////////////////////////////////
+// File:         apb_sequencer.sv
+// Author:      Cristian Florin Slav
+// Date:        2023-08-22
+// Description: APB sequencer class.
+///////////////////////////////////////////////////////////////////////////////
+`ifndef  APB_SEQUENCER_SV
+  `define  APB_SEQUENCER_SV
+
+class  apb_sequencer extends uvm_sequencer#(.REQ(item_drv)) implements  apb_reset_handler;
+
+    `uvm_component_utils( apb_sequencer)
+
+    function new(string name = "", uvm_component parent);
+      super.new(name, parent);
+    endfunction
+
+    virtual function void handle_reset(uvm_phase phase);
+      int objections_count;
+      stop_sequences();
+
+      objections_count = uvm_test_done.get_objection_count(this);
+//Manually drop all objections that this sequencer's sequences raised.
+      if(objections_count > 0) begin
+        uvm_test_done.drop_objection(this, $sformatf("Dropping %0d objections at reset", objections_count), objections_count);
+      end
+
+      start_phase_sequence(phase);
+    endfunction
+
+  endclass
+
+// ============================================================
+// ADD THIS - Virtual Sequencer
+// ============================================================
+class apb_virtual_sequencer extends uvm_sequencer;
+
+  apb_sequencer apb_seqr;
+
+  `uvm_component_utils(apb_virtual_sequencer)
+
+  function new(string name = "apb_virtual_sequencer", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+endclass
+
+`endif
+`ifndef APB_SEQUENCES_SV
+`define APB_SEQUENCES_SV
+
+// =============================================================================
+// Shared Queue for Address Storage (accessible across sequences)
+// =============================================================================
+
+// Static queue: stores addresses written by write_all_mem, read by read_all_mem
+Address_size written_addresses[$];
+
+// =============================================================================
+// SECTION 1: Basic Sequences
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Simple Sequence: Single Write then Read at address 0x8
+// -----------------------------------------------------------------------------
+class apb_sequence_simple extends uvm_sequence#(.REQ(item_drv));
+
+    item_drv item;
+
+    `uvm_object_utils(apb_sequence_simple)
+
+    function new(string name = "apb_sequence_simple");
+        super.new(name);
+        item = item_drv::type_id::create("item");
+    endfunction : new
+
+    virtual task body();
+        // Write transaction
+        start_item(item);
+        assert(item.randomize() with {
+            address == 'h8;
+            dir     == APB_WRITE;
+            data    == 'h87;
+        });
+        finish_item(item);
+
+        // Read transaction
+        start_item(item);
+        assert(item.randomize() with {
+            address == 'h8;
+            dir     == APB_READ;
+        });
+        finish_item(item);
+    endtask : body
+
+endclass : apb_sequence_simple
+
+// -----------------------------------------------------------------------------
+// Write All Memory Sequence: Writes 50 random locations, stores addresses
+// -----------------------------------------------------------------------------
+class apb_sequence_write_all_mem extends uvm_sequence#(.REQ(item_drv));
+
+    item_drv item;
+
+    rand Address_size address;
+    rand Data_size    data;
+
+    // Constraints on address and data (8-bit data width)
+    constraint c_address {
+        address inside {[0:255]};  // 8-bit addressable memory
+    }
+
+    constraint c_data {
+        data inside {[0:255]};  // 8-bit data (0 to 255, 0x00 to 0xFF)
+    }
+
+    `uvm_object_utils(apb_sequence_write_all_mem)
+
+    function new(string name = "apb_sequence_write_all_mem");
+        super.new(name);
+        item = item_drv::type_id::create("item");
+    endfunction : new
+
+    virtual task pre_body();
+        // Clear the shared queue before starting new writes
+        written_addresses.delete();
+    endtask : pre_body
+
+    virtual task body();
+        repeat (10) begin
+            // Randomize local address and data
+            if (!this.randomize()) begin
+                `uvm_fatal("RAND_FAIL", "Randomization failed in apb_sequence_write_all_mem")
+            end
+
+            // STORE address in queue for later read verification
+            written_addresses.push_back(address);
+
+            // Execute write transaction
+            `uvm_do_with(item, {
+                item.address == local::address;
+                item.dir     == APB_WRITE;
+                item.data    == local::data;
+            })
+
+            `uvm_info("WRITE_ALL", $sformatf("Wrote addr=0x%02h, data=0x%02h | Queue size=%0d",
+                      address, data, written_addresses.size()), UVM_MEDIUM)
+        end
+
+        `uvm_info("WRITE_ALL", $sformatf("Total addresses stored: %0d", written_addresses.size()), UVM_LOW)
+    endtask : body
+
+endclass : apb_sequence_write_all_mem
+
+// -----------------------------------------------------------------------------
+// Read All Memory Sequence: Reads back the SAME addresses written previously
+// -----------------------------------------------------------------------------
+class apb_sequence_read_all_mem extends uvm_sequence#(.REQ(item_drv));
+
+    item_drv item;
+
+    `uvm_object_utils(apb_sequence_read_all_mem)
+
+    function new(string name = "apb_sequence_read_all_mem");
+        super.new(name);
+        item = item_drv::type_id::create("item");
+    endfunction : new
+
+    virtual task body();
+        Address_size addr_to_read;
+        int          queue_size;
+
+           queue_size = written_addresses.size();
+
+        if (queue_size == 0) begin
+            `uvm_warning("READ_ALL", "No addresses in queue! Run write_all_mem first.")
+            return;
+        end
+
+        `uvm_info("READ_ALL", $sformatf("Reading back %0d addresses from queue", queue_size), UVM_LOW)
+
+        // Read back each address from the queue (same order as written)
+        foreach (written_addresses[i]) begin
+            addr_to_read = written_addresses[i];
+
+            `uvm_do_with(item, {
+                item.address == addr_to_read;
+                item.dir     == APB_READ;
+            })
+
+            `uvm_info("READ_ALL", $sformatf("Read addr=0x%02h from queue [%0d/%0d]",
+                      addr_to_read, i+1, queue_size), UVM_MEDIUM)
+        end
+    endtask : body
+
+endclass : apb_sequence_read_all_mem
+
+// -----------------------------------------------------------------------------
+// Read All Memory Sequence (Reverse Order): Reads back in reverse
+// -----------------------------------------------------------------------------
+class apb_sequence_read_all_mem_reverse extends uvm_sequence#(.REQ(item_drv));
+
+    item_drv item;
+
+    `uvm_object_utils(apb_sequence_read_all_mem_reverse)
+
+    function new(string name = "apb_sequence_read_all_mem_reverse");
+        super.new(name);
+        item = item_drv::type_id::create("item");
+    endfunction : new
+
+    virtual task body();
+        Address_size addr_to_read;
+        int          queue_size;
+
+        queue_size = written_addresses.size();
+
+        if (queue_size == 0) begin
+            `uvm_warning("READ_ALL_REV", "No addresses in queue! Run write_all_mem first.")
+            return;
+        end
+
+        `uvm_info("READ_ALL_REV", $sformatf("Reading back %0d addresses in REVERSE order", queue_size), UVM_LOW)
+
+        // Read back in reverse order (last written first)
+        for (int i = queue_size - 1; i >= 0; i--) begin
+            addr_to_read = written_addresses[i];
+
+            `uvm_do_with(item, {
+                item.address == addr_to_read;
+                item.dir     == APB_READ;
+            })
+
+            `uvm_info("READ_ALL_REV", $sformatf("Read addr=0x%02h from queue [%0d/%0d]",
+                      addr_to_read, queue_size - i, queue_size), UVM_MEDIUM)
+        end
+    endtask : body
+
+endclass : apb_sequence_read_all_mem_reverse
+
+// -----------------------------------------------------------------------------
+// Random Sequence: Random mix of reads and writes
+// -----------------------------------------------------------------------------
+class apb_sequence_random extends uvm_sequence#(.REQ(item_drv));
+
+    item_drv item;
+
+    `uvm_object_utils(apb_sequence_random)
+
+    function new(string name = "apb_sequence_random");
+        super.new(name);
+        item = item_drv::type_id::create("item");
+    endfunction : new
+
+    virtual task body();
+        repeat (10) begin
+            `uvm_do(item)  // Fully randomized: random address, dir, data
+        end
+    endtask : body
+
+endclass : apb_sequence_random
+
+// =============================================================================
+// SECTION 2: Virtual Sequence — Write-All → Read-All → Random → Reset
+// =============================================================================
+
+class apb_virtual_seq_reg_access extends uvm_sequence;
+
+    `uvm_object_utils(apb_virtual_seq_reg_access)
+    `uvm_declare_p_sequencer(apb_virtual_sequencer)
+
+    // Sequence handles
+apb_sequence_simple      simple_seq;
+    apb_sequence_write_all_mem      write_all_seq;
+    apb_sequence_read_all_mem       read_all_seq;
+    apb_sequence_read_all_mem_reverse read_all_rev_seq;
+    apb_sequence_random             random_seq;
+
+    function new(string name = "apb_virtual_seq_reg_access");
+        super.new(name);
+    endfunction : new
+
+    virtual task body();
+        vif_if vif;
+
+        // Get virtual interface for reset control
+        apb_agent parent;
+        if (!$cast(parent, p_sequencer.apb_seqr.get_parent())) begin
+            `uvm_fatal("CAST_FAIL", "Cannot get agent from apb_seqr")
+        end
+        vif = parent.agent_config.get_vif();
+
+        // Create sequences
+        simple_seq         =  apb_sequence_simple::type_id::create("simple_seq");
+        write_all_seq      = apb_sequence_write_all_mem::type_id::create("write_all_seq");
+        read_all_seq       = apb_sequence_read_all_mem::type_id::create("read_all_seq");
+        read_all_rev_seq   = apb_sequence_read_all_mem_reverse::type_id::create("read_all_rev_seq");
+        random_seq         = apb_sequence_random::type_id::create("random_seq");
+
+
+        // ---------------------------------------------------------------------
+        // PHASE 1: Write all memory locations (stores addresses in queue)
+        // ---------------------------------------------------------------------
+        `uvm_info(get_name(), "========== PHASE 1: simple seq ==========", UVM_LOW)
+        simple_seq.start(p_sequencer.apb_seqr);
+        `uvm_info(get_name(), "PHASE 1 complete", UVM_LOW)
+
+
+        // ---------------------------------------------------------------------
+        // PHASE 2 Assert reset mid-test
+        // ---------------------------------------------------------------------
+        `uvm_info(get_name(), "========== PHASE 5: RESET TEST ==========", UVM_LOW)
+        @(posedge vif.pclk);
+        vif.preset_n <= 1'b0;
+        repeat (10) @(posedge vif.pclk);
+        vif.preset_n <= 1'b1;
+        repeat (10) @(posedge vif.pclk);
+        `uvm_info(get_name(), "PHASE 5 complete", UVM_LOW)
+
+        // Small delay before ending
+        #100ns;
+
+
+        // ---------------------------------------------------------------------
+        // PHASE 2: Write all memory locations (stores addresses in queue)
+        // ---------------------------------------------------------------------
+        `uvm_info(get_name(), "========== PHASE 1: WRITE ALL MEM ==========", UVM_LOW)
+        write_all_seq.start(p_sequencer.apb_seqr);
+        `uvm_info(get_name(), "PHASE 2 complete", UVM_LOW)
+
+        // ---------------------------------------------------------------------
+        // PHASE 2: Read back SAME addresses (forward order)
+        // ---------------------------------------------------------------------
+        `uvm_info(get_name(), "========== PHASE 2: READ ALL MEM (FORWARD) ==========", UVM_LOW)
+        read_all_seq.start(p_sequencer.apb_seqr);
+        `uvm_info(get_name(), "PHASE 2 complete", UVM_LOW)
+
+        // ---------------------------------------------------------------------
+        // PHASE 3: Read back SAME addresses (reverse order)
+        // ---------------------------------------------------------------------
+        `uvm_info(get_name(), "========== PHASE 3: READ ALL MEM (REVERSE) ==========", UVM_LOW)
+        read_all_rev_seq.start(p_sequencer.apb_seqr);
+        `uvm_info(get_name(), "PHASE 3 complete", UVM_LOW)
+
+        // ---------------------------------------------------------------------
+        // PHASE 4: Random read/write mix
+        // ---------------------------------------------------------------------
+        `uvm_info(get_name(), "========== PHASE 4: RANDOM ACCESS ==========", UVM_LOW)
+        random_seq.start(p_sequencer.apb_seqr);
+        `uvm_info(get_name(), "PHASE 4 complete", UVM_LOW)
+
+
+    endtask : body
+
+endclass : apb_virtual_seq_reg_access
+
+`endif // APB_SEQUENCES_SV
+///////////////////////////////////////////////////////////////////////////////
+// File:         algn_test_reg_access.sv
+// Description:  Register access test
+///////////////////////////////////////////////////////////////////////////////
+`ifndef ALGN_TEST_REG_ACCESS_SV
+  `define ALGN_TEST_REG_ACCESS_SV
+
+  class apb_test_reg_access extends apb_test_base;
+
+    `uvm_component_utils(apb_test_reg_access)
+
+    function new(string name = "", uvm_component parent);
+      super.new(name, parent);
+    endfunction
+
+    virtual task run_phase(uvm_phase phase);
+      apb_virtual_seq_reg_access vseq;
+
+      phase.raise_objection(this, "TEST_DONE");
+
+      // Create virtual sequence
+      vseq = apb_virtual_seq_reg_access::type_id::create("vseq");
+
+      // Start on VIRTUAL SEQUENCER (not APB sequencer)
+      vseq.start(env.virtual_seqr);
+
+      `uvm_info("DEBUG", "Test complete", UVM_LOW)
+
+
+      phase.drop_objection(this, "TEST_DONE");
+    endtask
+
+  endclass
+
+`endif
+`ifndef APB_TYPES
+`define APB_TYPES
+
+// -----------------------------------------------------------------------------
+// Global Parameters
+// -----------------------------------------------------------------------------
+`define ADDRESS_WIDTH 32
+`define DATA_WIDTH    32
+
+// -----------------------------------------------------------------------------
+// Typedefs
+// -----------------------------------------------------------------------------
+
+// Virtual interface handle
+typedef virtual apb_if vif_if;
+
+// Address and data types
+typedef logic [`ADDRESS_WIDTH-1:0] Address_size;
+typedef logic [`DATA_WIDTH-1:0]   Data_size;
+
+// APB transfer direction
+typedef enum bit {
+    APB_READ  = 1'b0,
+    APB_WRITE = 1'b1
+} Direction;
+
+// APB response status
+typedef enum bit {
+    ERROR = 1'b1,
+    OK    = 1'b0
+} Response;
+
+`endif // APB_TYPES
+`ifndef ITEM_BASE_SV
+`define ITEM_BASE_SV
+
+class item_base extends uvm_sequence_item;
+
+    // -------------------------------------------------------------------------
+    // Randomizable Fields
+    // -------------------------------------------------------------------------
+    rand Address_size address;
+    rand Direction    dir;
+    rand Data_size    data;
+
+    // -------------------------------------------------------------------------
+    // Constraints
+    // -------------------------------------------------------------------------
+    // Add constraints here if needed
+    // constraint c_addr { address inside {[0:32'hFFFF_FFFF]}; }
+
+    // -------------------------------------------------------------------------
+    // UVM Macros
+    // -------------------------------------------------------------------------
+    `uvm_object_utils_begin(item_base)
+        `uvm_field_int(address, UVM_ALL_ON)
+        `uvm_field_enum(Direction, dir, UVM_ALL_ON)
+        `uvm_field_int(data, UVM_ALL_ON)
+    `uvm_object_utils_end
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+    function new(string name = "item_base");
+        super.new(name);
+    endfunction : new
+
+    // -------------------------------------------------------------------------
+    // Convert to String
+    // -------------------------------------------------------------------------
+    virtual function string convert2string();
+        string s;
+        s = $sformatf("Direction: %s | Address: 0x%0h | Data: 0x%0h",
+                      dir.name(), address, data);
+        return s;
+    endfunction : convert2string
+
+
+
+
+endclass : item_base
+
+`endif // ITEM_BASE_SV
+`ifndef ITEM_DRV_SV
+`define ITEM_DRV_SV
+
+class item_drv extends item_base;
+
+    // -------------------------------------------------------------------------
+    // Randomizable Fields
+    // -------------------------------------------------------------------------
+    rand int unsigned pre_drive_delay;
+    rand int unsigned post_drive_delay;
+
+    // -------------------------------------------------------------------------
+    // Constraints
+    // -------------------------------------------------------------------------
+    constraint c_pre_drive_delay {
+        pre_drive_delay inside {[1:5]};
+    }
+
+    constraint c_post_drive_delay {
+        post_drive_delay inside {[1:5]};
+    }
+
+    // -------------------------------------------------------------------------
+    // UVM Macros
+    // -------------------------------------------------------------------------
+    `uvm_object_utils_begin(item_drv)
+        `uvm_field_int(pre_drive_delay,  UVM_ALL_ON)
+        `uvm_field_int(post_drive_delay, UVM_ALL_ON)
+    `uvm_object_utils_end
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+    function new(string name = "item_drv");
+        super.new(name);
+    endfunction : new
+
+    // -------------------------------------------------------------------------
+    // Convert to String
+    // -------------------------------------------------------------------------
+    virtual function string convert2string();
+        string result;
+
+        // Get base fields: Direction, Address, Data
+        result = super.convert2string();
+
+        // Append driver-specific delays only
+        result = $sformatf("%s | Pre_drive_delay: %0d | Post_drive_delay: %0d",
+                           result, pre_drive_delay, post_drive_delay);
+
+        return result;
+    endfunction : convert2string
+
+endclass : item_drv
+
+`endif // ITEM_DRV_SV
+`ifndef ITEM_MON_SV
+`define ITEM_MON_SV
+
+class item_mon extends item_base;
+
+    // -------------------------------------------------------------------------
+    // Randomizable Fields
+    // -------------------------------------------------------------------------
+    rand int unsigned length;
+
+    // -------------------------------------------------------------------------
+    // Non-Randomizable Fields
+    // -------------------------------------------------------------------------
+    Response          response;
+    int unsigned      prev_item_delay;
+
+    // -------------------------------------------------------------------------
+    // UVM Macros
+    // -------------------------------------------------------------------------
+    `uvm_object_utils_begin(item_mon)
+        `uvm_field_enum(Response, response, UVM_ALL_ON)
+        `uvm_field_int(length, UVM_ALL_ON)
+        `uvm_field_int(prev_item_delay, UVM_ALL_ON | UVM_NOPACK)
+    `uvm_object_utils_end
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+    function new(string name = "item_mon");
+        super.new(name);
+    endfunction : new
+
+    // -------------------------------------------------------------------------
+    // Convert to String
+    // -------------------------------------------------------------------------
+    virtual function string convert2string();
+        string result;
+
+        result = super.convert2string();
+
+        result = $sformatf("%s | Response: %s | Length: %0d | Prev_item_delay: %0d",
+                           result, response.name(), length, prev_item_delay);
+
+        return result;
+    endfunction : convert2string
+
+endclass : item_mon
+
+`endif // ITEM_MON_SV
+///////////////////////////////////////////////////////////////////////////////
+// File:         tb_top.sv
+// Description:  Top-level testbench module. Generates the clock, instantiates
+//               the APB interface and the apb_slave DUT, connects the
+//               interface to the DUT, publishes the virtual interface to the
+//               UVM config_db, and kicks off run_test().
+///////////////////////////////////////////////////////////////////////////////
+`timescale 1ns/1ps
+`include "abp_if.sv"
+
+module tb_top;
+
+
+  import uvm_pkg::*;
+  `include "uvm_macros.svh"
+
+  import apb_pkg::*;
+
+
+  // Clock generation
+  logic pclk;
+
+  initial begin
+    pclk = 0;
+    forever #5ns pclk = ~pclk;   // 100 MHz
+  end
+
+  // APB interface instance
+  apb_if apb_vif(.pclk(pclk));
+
+
+  // initializations
+
+  // Initial reset on the interface (deasserted by the env later if a test
+  // exercises a mid-run reset, see algn_test_reg_access)
+
+  initial begin
+    apb_vif.preset_n =  0;
+    apb_vif.psel     =  0;
+    apb_vif.penable  =  0;
+    apb_vif.pwrite   =  '0;
+    apb_vif.paddr    = '0;
+    apb_vif.pwdata   = '0;
+
+
+    repeat(5) @(posedge pclk);
+    apb_vif.preset_n = 1;
+
+  end
+
+
+  // DUT instantiation - note the DUT's reset port is named "presetn"
+  // while the interface/testbench signal is named "preset_n"
+  apb_slave dut (
+    .pclk    (pclk),
+    .presetn (apb_vif.preset_n),
+    .psel    (apb_vif.psel),
+    .penable (apb_vif.penable),
+    .pwrite  (apb_vif.pwrite),
+    .paddr   (apb_vif.paddr ),
+    .pwdata  (apb_vif.pwdata ),
+    .prdata  (apb_vif.prdata ),
+    .pready  (apb_vif.pready),
+    .pslverr (apb_vif.pslverr)
+  );
+
+  initial begin
+    uvm_config_db#(virtual apb_if)::set(null, "*", "vif", apb_vif);
+
+    run_test();
+  end
+
+// FSDB dumping for Verdi
+// In tb_top.sv, replace your FSDB dumping block with:
+// In tb_top.sv, REPLACE your current FSDB block with:
+// FSDB dumping for Verdi - FIXED for memory array visibility
+// FSDB dumping for Verdi - FIXED for memory array visibility
+// FSDB dumping for Verdi - FIXED for memory array visibility
+// In tb_top.sv, replace the FSDB block with:
+// FSDB dumping for Verdi - FIXED for memory array visibility
+ // ✅ FIXED FSDB Dumping
+ initial begin
+    $fsdbDumpfile("waves.fsdb");
+    $fsdbDumpvars(0, tb_top);
+    $fsdbDumpMDA();
+    $fsdbDumpSVA();
+    $fsdbDumpon;
+    $fsdbDumpvars(0, tb_top.apb_vif);
+    // no dumpoff — let it run for the whole test
+end
+// Debug: Print memory contents after simulation
+
+
+
+endmodule

@@ -1,0 +1,13 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  FSM    
+ 75.00  75.00 
+
+
+Total modules in report: 2
+-------------------------------------------------------------------------------
+SCORE  FSM    NAME      
+ 75.00  75.00 apb_slave 
+--     --     tb_top    
+

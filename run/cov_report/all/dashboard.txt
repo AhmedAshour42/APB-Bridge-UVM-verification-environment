@@ -1,0 +1,36 @@
+Dashboard
+
+Date: Fri Jul  3 19:01:37 2026
+
+User: ICer
+
+Version: O-2018.09-1
+Command line: urg -dir ./coverage.vdb -format both -report ./cov_report/all -log ./cov_report/all.log 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
+ 60.36  15.35  39.13  88.51  75.00  33.33 100.00  71.19 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                               
+ 87.81 100.00  55.56  96.32  75.00 100.00 100.00 tb_top                             
+ 28.94  31.82  25.00 --     --      30.00 --     uvm_custom_install_recording       
+ 13.69   5.21  30.00   0.00 --      19.57 --     uvm_custom_install_verdi_recording 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 56.89  15.35  39.13  88.51  75.00  33.33  90.00 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+ 71.19  89.20     1      
+

@@ -1,0 +1,341 @@
+===============================================================================
+Module : uvm_custom_install_verdi_recording
+===============================================================================
+SCORE  TOGGLE 
+  0.00   0.00 
+
+Source File(s) : 
+
+/home/synopsys/vcs-mx/O-2018.09-1/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
+
+Module self-instances :
+
+SCORE  TOGGLE NAME                               
+  0.00   0.00 uvm_custom_install_verdi_recording 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : uvm_custom_install_verdi_recording
+                Total Covered Percent 
+Totals          6     0       0.00    
+Total Bits      12    0       0.00    
+Total Bits 0->1 6     0       0.00    
+Total Bits 1->0 6     0       0.00    
+
+                             
+Signals          6  0 0.00   
+Signal Bits      12 0 0.00   
+Signal Bits 0->1 6  0 0.00   
+Signal Bits 1->0 6  0 0.00   
+
+Signal Details
+                           Toggle Toggle 1->0 Toggle 0->1 
+hooks_version_flag         No     No          No          
+plusargs_tested            No     No          No          
+enable_verdi_debug         No     No          No          
+enable_port_recording      No     No          No          
+enable_tlm2_port_recording No     No          No          
+enable_imp_port_recording  No     No          No          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_custom_install_verdi_recording
+===============================================================================
+
+Instance :
+
+SCORE  TOGGLE 
+  0.00   0.00 
+
+
+Instance's subtree :
+
+SCORE  TOGGLE 
+  0.00   0.00 
+
+
+Module : 
+
+SCORE  TOGGLE NAME                               
+  0.00   0.00 uvm_custom_install_verdi_recording 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : apb_if
+===============================================================================
+SCORE  TOGGLE 
+ 95.31  95.31 
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../tb/abp_if.sv
+
+Module self-instances :
+
+SCORE  TOGGLE NAME           
+ 95.31  95.31 tb_top.apb_vif 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : apb_if
+                Total Covered Percent 
+Totals          11    9       81.82   
+Total Bits      64    61      95.31   
+Total Bits 0->1 32    31      96.88   
+Total Bits 1->0 32    30      93.75   
+
+                          
+Ports          1 1 100.00 
+Port Bits      2 2 100.00 
+Port Bits 0->1 1 1 100.00 
+Port Bits 1->0 1 1 100.00 
+
+                              
+Signals          10 8  80.00  
+Signal Bits      62 59 95.16  
+Signal Bits 0->1 31 30 96.77  
+Signal Bits 1->0 31 29 93.55  
+
+Port Details
+     Toggle Toggle 1->0 Toggle 0->1 Direction 
+pclk Yes    Yes         Yes         INPUT     
+
+Signal Details
+            Toggle Toggle 1->0 Toggle 0->1 
+preset_n    Yes    Yes         Yes         
+psel        Yes    Yes         Yes         
+penable     Yes    Yes         Yes         
+pwrite      Yes    Yes         Yes         
+paddr[7:0]  Yes    Yes         Yes         
+pwdata[7:0] Yes    Yes         Yes         
+prdata[7:0] Yes    Yes         Yes         
+pready      Yes    Yes         Yes         
+pslverr     No     No          No          
+has_checks  No     No          Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.apb_vif
+===============================================================================
+
+Instance :
+
+SCORE  TOGGLE 
+ 95.31  95.31 
+
+
+Instance's subtree :
+
+SCORE  TOGGLE 
+ 95.31  95.31 
+
+
+Module : 
+
+SCORE  TOGGLE NAME   
+ 95.31  95.31 apb_if 
+
+
+Parent : 
+
+SCORE  TOGGLE NAME   
+100.00 100.00 tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : apb_slave
+===============================================================================
+SCORE  TOGGLE 
+ 97.14  97.14 
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../design/APB_slave.v
+
+Module self-instances :
+
+SCORE  TOGGLE NAME       
+ 97.14  97.14 tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : apb_slave
+                Total Covered Percent 
+Totals          12    11      91.67   
+Total Bits      70    68      97.14   
+Total Bits 0->1 35    34      97.14   
+Total Bits 1->0 35    34      97.14   
+
+                            
+Ports          10 9  90.00  
+Port Bits      62 60 96.77  
+Port Bits 0->1 31 30 96.77  
+Port Bits 1->0 31 30 96.77  
+
+                            
+Signals          2 2 100.00 
+Signal Bits      8 8 100.00 
+Signal Bits 0->1 4 4 100.00 
+Signal Bits 1->0 4 4 100.00 
+
+Port Details
+            Toggle Toggle 1->0 Toggle 0->1 Direction 
+pclk        Yes    Yes         Yes         INPUT     
+presetn     Yes    Yes         Yes         INPUT     
+paddr[7:0]  Yes    Yes         Yes         INPUT     
+psel        Yes    Yes         Yes         INPUT     
+penable     Yes    Yes         Yes         INPUT     
+pwrite      Yes    Yes         Yes         INPUT     
+pwdata[7:0] Yes    Yes         Yes         INPUT     
+pready      Yes    Yes         Yes         OUTPUT    
+pslverr     No     No          No          OUTPUT    
+prdata[7:0] Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                   Toggle Toggle 1->0 Toggle 0->1 
+present_state[1:0] Yes    Yes         Yes         
+next_state[1:0]    Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  TOGGLE 
+ 97.14  97.14 
+
+
+Instance's subtree :
+
+SCORE  TOGGLE 
+ 97.14  97.14 
+
+
+Module : 
+
+SCORE  TOGGLE NAME      
+ 97.14  97.14 apb_slave 
+
+
+Parent : 
+
+SCORE  TOGGLE NAME   
+100.00 100.00 tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : tb_top
+===============================================================================
+SCORE  TOGGLE 
+100.00 100.00 
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../tb/tb_top.sv
+
+Module self-instances :
+
+SCORE  TOGGLE NAME   
+100.00 100.00 tb_top 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : tb_top
+                Total Covered Percent 
+Totals          1     1       100.00  
+Total Bits      2     2       100.00  
+Total Bits 0->1 1     1       100.00  
+Total Bits 1->0 1     1       100.00  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      2 2 100.00 
+Signal Bits 0->1 1 1 100.00 
+Signal Bits 1->0 1 1 100.00 
+
+Signal Details
+     Toggle Toggle 1->0 Toggle 0->1 
+pclk Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top
+===============================================================================
+
+Instance :
+
+SCORE  TOGGLE 
+100.00 100.00 
+
+
+Instance's subtree :
+
+SCORE  TOGGLE 
+ 96.32  96.32 
+
+
+Module : 
+
+SCORE  TOGGLE NAME   
+100.00 100.00 tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  TOGGLE NAME    
+ 95.31  95.31 apb_vif 
+ 97.14  97.14 dut     
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

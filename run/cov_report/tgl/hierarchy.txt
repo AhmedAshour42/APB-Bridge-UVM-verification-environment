@@ -1,0 +1,16 @@
+Design Hierarchy
+
+
+----------------
+SCORE  TOGGLE        
+ 96.32  96.32 tb_top 
+  
+  ----------------
+  SCORE  TOGGLE         
+   95.31  95.31 apb_vif 
+   97.14  97.14 dut     
+
+----------------
+SCORE  TOGGLE                                    
+  0.00   0.00 uvm_custom_install_verdi_recording 
+

@@ -1,0 +1,15 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  BRANCH 
+ 33.33  33.33 
+
+
+Total modules in report: 4
+-------------------------------------------------------------------------------
+SCORE  BRANCH NAME                               
+ 19.57  19.57 uvm_custom_install_verdi_recording 
+ 30.00  30.00 uvm_custom_install_recording       
+100.00 100.00 apb_slave                          
+--     --     tb_top                             
+

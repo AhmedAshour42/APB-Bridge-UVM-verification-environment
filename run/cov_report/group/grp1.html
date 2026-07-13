@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Group :: apb_pkg::apb_coverage::cover_item</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Group : apb_pkg::apb_coverage::cover_item</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | hierarchy | modlist | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | asserts</div>
+
+</div>
+<div class="ui-layout-west">
+<div>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Group : <a href="#"  onclick="showContent('apb_pkg::apb_coverage::cover_item')">apb_pkg::apb_coverage::cover_item</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td><b>SCORE</b></td><td>INSTANCES</td><td>WEIGHT</td><td>GOAL</td><td>AT LEAST</td><td>PER INSTANCE</td><td>AUTO BIN MAX</td><td>PRINT MISSING</td></tr><tr>
+<td class="s6 cl rt"> 63.57</td>
+<td class="s6 cl rt"> 63.57</td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">100   </td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">64    </td>
+<td class="wht cl rt">64    </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/home/ICer/Documents/APB_Bridge/run/../tb/apb_cov.sv')">/home/ICer/Documents/APB_Bridge/run/../tb/apb_cov.sv</a><br clear=all>
+<br clear=all>
+<span class=repname>1 Instances:</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td><b>SCORE</b></td><td>WEIGHT</td><td>GOAL</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>PRINT MISSING</td></tr><tr>
+<td class="wht cl wordwrap"><a href="grp1.html#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item"  onclick="showContent('uvm_test_top.env.apb_agent_h.coverage_cover_item')">uvm_test_top.env.apb_agent_h.coverage_cover_item</a></td>
+<td class="s6 cl rt"> 63.57</td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">100   </td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">64    </td>
+<td class="wht cl rt">64    </td>
+</tr></table><br clear=all>
+<br clear=all>
+</div>
+<hr>
+<br clear=all>
+<span class=repname>Summary for Group   apb_pkg::apb_coverage::cover_item
+</span>
+<br clear=all>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s5">
+<td><a href="#var_tbl_apb_pkg::apb_coverage::cover_item" >Variables</a></td>
+<td class="rt">25</td>
+<td class="rt">12</td>
+<td class="rt">13</td>
+<td class="rt">66.29 </td>
+</tr><tr class="s5">
+<td><a href="#crs_tbl_apb_pkg::apb_coverage::cover_item" >Crosses</a></td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="var_tbl_apb_pkg::apb_coverage::cover_item">Variables for Group  apb_pkg::apb_coverage::cover_item
+</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">VARIABLE</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_apb_pkg::apb_coverage::cover_item.direction"  onclick="checkLink(this)" target="detailFrame">direction</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s5">
+<td><a href="#inst_tag_apb_pkg::apb_coverage::cover_item.response"  onclick="checkLink(this)" target="detailFrame">response</a></td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">50.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s1">
+<td><a href="#inst_tag_apb_pkg::apb_coverage::cover_item.length"  onclick="checkLink(this)" target="detailFrame">length</a></td>
+<td class="rt">10</td>
+<td class="rt">9</td>
+<td class="rt">1</td>
+<td class="rt">10.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s7">
+<td><a href="#inst_tag_apb_pkg::apb_coverage::cover_item.prev_item_delay"  onclick="checkLink(this)" target="detailFrame">prev_item_delay</a></td>
+<td class="rt">7</td>
+<td class="rt">2</td>
+<td class="rt">5</td>
+<td class="rt">71.43 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_apb_pkg::apb_coverage::cover_item.trans_direction"  onclick="checkLink(this)" target="detailFrame">trans_direction</a></td>
+<td class="rt">4</td>
+<td class="rt">0</td>
+<td class="rt">4</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="crs_tbl_apb_pkg::apb_coverage::cover_item">Crosses for Group  apb_pkg::apb_coverage::cover_item
+</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s5">
+<td><a href="#inst_tag_apb_pkg::apb_coverage::cover_item.response_x_direction"  onclick="checkLink(this)" target="detailFrame">response_x_direction</a></td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+</div>
+<div name='uvm_test_top.env.apb_agent_h.coverage_cover_item'>
+<a name="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item"></a>
+<hr>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Group Instance : <a href="groups.html#tag_uvm_test_top.env.apb_agent_h.coverage_cover_item" >uvm_test_top.env.apb_agent_h.coverage_cover_item</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td><b>SCORE</b></td><td>WEIGHT</td><td>GOAL</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>PRINT MISSING</td></tr><tr>
+<td class="s6 cl rt"> 63.57</td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">100   </td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">64    </td>
+<td class="wht cl rt">64    </td>
+</tr></table><br clear=all>
+<br clear=all>
+</div>
+<hr>
+<br clear=all>
+<span class=repname>Summary for Group Instance   uvm_test_top.env.apb_agent_h.coverage_cover_item
+</span>
+<br clear=all>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s5">
+<td><a href="#var_tbl_uvm_test_top.env.apb_agent_h.coverage_cover_item" >Variables</a></td>
+<td class="rt">25</td>
+<td class="rt">12</td>
+<td class="rt">13</td>
+<td class="rt">66.29 </td>
+</tr><tr class="s5">
+<td><a href="#crs_tbl_uvm_test_top.env.apb_agent_h.coverage_cover_item" >Crosses</a></td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="var_tbl_uvm_test_top.env.apb_agent_h.coverage_cover_item">Variables for Group Instance  uvm_test_top.env.apb_agent_h.coverage_cover_item
+</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">VARIABLE</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.direction"  onclick="checkLink(this)" target="detailFrame">direction</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td>Direction of the APB access</td>
+</tr><tr class="s5">
+<td><a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response"  onclick="checkLink(this)" target="detailFrame">response</a></td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">50.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td>Response of the APB access</td>
+</tr><tr class="s1">
+<td><a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.length"  onclick="checkLink(this)" target="detailFrame">length</a></td>
+<td class="rt">10</td>
+<td class="rt">9</td>
+<td class="rt">1</td>
+<td class="rt">10.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td>Length of the APB access</td>
+</tr><tr class="s7">
+<td><a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.prev_item_delay"  onclick="checkLink(this)" target="detailFrame">prev_item_delay</a></td>
+<td class="rt">7</td>
+<td class="rt">2</td>
+<td class="rt">5</td>
+<td class="rt">71.43 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td>Delay, in clock cycles, between two consecutive APB accesses</td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.trans_direction"  onclick="checkLink(this)" target="detailFrame">trans_direction</a></td>
+<td class="rt">4</td>
+<td class="rt">0</td>
+<td class="rt">4</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td>Transitions of APB direction</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="crs_tbl_uvm_test_top.env.apb_agent_h.coverage_cover_item">Crosses for Group Instance  uvm_test_top.env.apb_agent_h.coverage_cover_item
+</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s5">
+<td><a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response_x_direction"  onclick="checkLink(this)" target="detailFrame">response_x_direction</a></td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div name='apb_pkg::apb_coverage::cover_item'>
+<br clear=all>
+<a name="inst_tag_apb_pkg::apb_coverage::cover_item.direction"></a><span class="repname" id="inst_tag_apb_pkg::apb_coverage::cover_item.direction">Summary for Variable direction</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for direction</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>auto_APB_READ</td>
+<td class="rt">517</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>auto_APB_WRITE</td>
+<td class="rt">264</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_apb_pkg::apb_coverage::cover_item.response"></a><span class="repname" id="inst_tag_apb_pkg::apb_coverage::cover_item.response">Summary for Variable response</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s5">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">50.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for response</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Uncovered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>auto_ERROR</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>auto_OK</td>
+<td class="rt">781</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_apb_pkg::apb_coverage::cover_item.length"></a><span class="repname" id="inst_tag_apb_pkg::apb_coverage::cover_item.length">Summary for Variable length</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s1">
+<td>User Defined Bins</td>
+<td class="rt">10</td>
+<td class="rt">9</td>
+<td class="rt">1</td>
+<td class="rt">10.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for length</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Uncovered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>length_gt_10</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[3]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[4]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[5]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[6]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[7]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[8]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[9]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[10]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>length_lt_2</td>
+<td class="rt">0</td>
+<td>Illegal</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>length_eq_2</td>
+<td class="rt">781</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_apb_pkg::apb_coverage::cover_item.prev_item_delay"></a><span class="repname" id="inst_tag_apb_pkg::apb_coverage::cover_item.prev_item_delay">Summary for Variable prev_item_delay</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s7">
+<td>User Defined Bins</td>
+<td class="rt">7</td>
+<td class="rt">2</td>
+<td class="rt">5</td>
+<td class="rt">71.43 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for prev_item_delay</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Uncovered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>delay_le_5[1]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>back2back</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>delay_gt_5</td>
+<td class="rt">455</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[2]</td>
+<td class="rt">31</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[3]</td>
+<td class="rt">77</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[4]</td>
+<td class="rt">85</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[5]</td>
+<td class="rt">133</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_apb_pkg::apb_coverage::cover_item.trans_direction"></a><span class="repname" id="inst_tag_apb_pkg::apb_coverage::cover_item.trans_direction">Summary for Variable trans_direction</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">4</td>
+<td class="rt">0</td>
+<td class="rt">4</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for trans_direction</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td nowrap>direction_trans:APB_READ->APB_READ</td>
+<td class="rt">514</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>direction_trans:APB_READ->APB_WRITE</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>direction_trans:APB_WRITE->APB_READ</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>direction_trans:APB_WRITE->APB_WRITE</td>
+<td class="rt">260</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_apb_pkg::apb_coverage::cover_item.response_x_direction"></a><span class="repname" id="inst_tag_apb_pkg::apb_coverage::cover_item.response_x_direction">Summary for Cross response_x_direction</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: response direction<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s5">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+<td class="rt">2</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for response_x_direction</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Element holes</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">response</td><td class="alfsrt">direction</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>[auto_ERROR]</td>
+<td align=center>*</td>
+<td align=center nowrap>--</td>
+<td align=center nowrap>--</td>
+<td class="rt">2</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">response</td><td class="alfsrt">direction</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>auto_OK</td>
+<td>auto_APB_READ</td>
+<td class="rt">517</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>auto_OK</td>
+<td>auto_APB_WRITE</td>
+<td class="rt">264</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+</div>
+<div name='uvm_test_top.env.apb_agent_h.coverage_cover_item'>
+<br clear=all>
+<a name="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.direction"></a><span class="repname" id="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.direction">Summary for Variable direction</span>
+<br clear=all>
+<br clear=all>
+Comment: Direction of the APB access<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for direction</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>auto_APB_READ</td>
+<td class="rt">517</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>auto_APB_WRITE</td>
+<td class="rt">264</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response"></a><span class="repname" id="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response">Summary for Variable response</span>
+<br clear=all>
+<br clear=all>
+Comment: Response of the APB access<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s5">
+<td>Automatically Generated Bins</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">50.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Bins for response</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Uncovered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>auto_ERROR</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>auto_OK</td>
+<td class="rt">781</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.length"></a><span class="repname" id="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.length">Summary for Variable length</span>
+<br clear=all>
+<br clear=all>
+Comment: Length of the APB access<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s1">
+<td>User Defined Bins</td>
+<td class="rt">10</td>
+<td class="rt">9</td>
+<td class="rt">1</td>
+<td class="rt">10.00 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for length</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Uncovered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>length_gt_10</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[3]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[4]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[5]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[6]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[7]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[8]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[9]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>length_le_10[10]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>length_lt_2</td>
+<td class="rt">0</td>
+<td>Illegal</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>length_eq_2</td>
+<td class="rt">781</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.prev_item_delay"></a><span class="repname" id="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.prev_item_delay">Summary for Variable prev_item_delay</span>
+<br clear=all>
+<br clear=all>
+Comment: Delay, in clock cycles, between two consecutive APB accesses<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s7">
+<td>User Defined Bins</td>
+<td class="rt">7</td>
+<td class="rt">2</td>
+<td class="rt">5</td>
+<td class="rt">71.43 </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for prev_item_delay</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Uncovered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>delay_le_5[1]</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s3">
+<td>back2back</td>
+<td class="rt">0</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>delay_gt_5</td>
+<td class="rt">455</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[2]</td>
+<td class="rt">31</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[3]</td>
+<td class="rt">77</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[4]</td>
+<td class="rt">85</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>delay_le_5[5]</td>
+<td class="rt">133</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.trans_direction"></a><span class="repname" id="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.trans_direction">Summary for Variable trans_direction</span>
+<br clear=all>
+<br clear=all>
+Comment: Transitions of APB direction<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">4</td>
+<td class="rt">0</td>
+<td class="rt">4</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for trans_direction</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td nowrap>direction_trans:APB_READ->APB_READ</td>
+<td class="rt">514</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>direction_trans:APB_READ->APB_WRITE</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>direction_trans:APB_WRITE->APB_READ</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>direction_trans:APB_WRITE->APB_WRITE</td>
+<td class="rt">260</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response_x_direction"></a><span class="repname" id="inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response_x_direction">Summary for Cross response_x_direction</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: response direction<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s5">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">4</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">50.00 </td>
+<td class="rt">2</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for response_x_direction</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Element holes</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">response</td><td class="alfsrt">direction</td><td>COUNT</td><td>AT LEAST</td><td>NUMBER</td></tr><tr class="s3">
+<td>[auto_ERROR]</td>
+<td align=center>*</td>
+<td align=center nowrap>--</td>
+<td align=center nowrap>--</td>
+<td class="rt">2</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">response</td><td class="alfsrt">direction</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>auto_OK</td>
+<td>auto_APB_READ</td>
+<td class="rt">517</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>auto_OK</td>
+<td>auto_APB_WRITE</td>
+<td class="rt">264</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul name="apb_pkg::apb_coverage::cover_item">
+    <li>
+      <a href="#inst_tag_apb_pkg::apb_coverage::cover_item.direction">Variable : direction</a>    </li>
+    <li>
+      <a href="#inst_tag_apb_pkg::apb_coverage::cover_item.response">Variable : response</a>    </li>
+    <li>
+      <a href="#inst_tag_apb_pkg::apb_coverage::cover_item.length">Variable : length</a>    </li>
+    <li>
+      <a href="#inst_tag_apb_pkg::apb_coverage::cover_item.prev_item_delay">Variable : prev_item_delay</a>    </li>
+    <li>
+      <a href="#inst_tag_apb_pkg::apb_coverage::cover_item.trans_direction">Variable : trans_direction</a>    </li>
+    <li>
+      <a href="#inst_tag_apb_pkg::apb_coverage::cover_item.response_x_direction">Cross : response_x_direction</a>    </li>
+  </ul>
+  <ul name="uvm_test_top.env.apb_agent_h.coverage_cover_item">
+    <li>
+      <a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.direction">Variable : direction</a>    </li>
+    <li>
+      <a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response">Variable : response</a>    </li>
+    <li>
+      <a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.length">Variable : length</a>    </li>
+    <li>
+      <a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.prev_item_delay">Variable : prev_item_delay</a>    </li>
+    <li>
+      <a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.trans_direction">Variable : trans_direction</a>    </li>
+    <li>
+      <a href="#inst_tag_uvm_test_top.env.apb_agent_h.coverage_cover_item.response_x_direction">Cross : response_x_direction</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

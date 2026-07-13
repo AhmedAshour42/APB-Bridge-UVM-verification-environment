@@ -1,0 +1,17 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE          
+100.00 100.00 tb_top 
+  
+  ----------------
+  SCORE  LINE           
+  100.00 100.00 apb_vif 
+  100.00 100.00 dut     
+
+----------------
+SCORE  LINE                                      
+ 31.82  31.82 uvm_custom_install_recording       
+  5.21   5.21 uvm_custom_install_verdi_recording 
+

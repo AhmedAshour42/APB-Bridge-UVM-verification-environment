@@ -1,0 +1,28 @@
+Dashboard
+
+Date: Fri Jul  3 19:01:37 2026
+
+User: ICer
+
+Version: O-2018.09-1
+Command line: urg -dir ./coverage.vdb -metric assert -format both -show summary -report ./cov_report/assert -log ./cov_report/assert.log 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  ASSERT 
+100.00 100.00 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  ASSERT NAME   
+100.00 100.00 tb_top 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  ASSERT 
+ 90.00  90.00 
+

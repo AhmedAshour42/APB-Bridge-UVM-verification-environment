@@ -1,0 +1,330 @@
+===============================================================================
+Module : uvm_custom_install_recording
+===============================================================================
+SCORE  COND   
+ 25.00  25.00 
+
+Source File(s) : 
+
+/home/synopsys/vcs-mx/O-2018.09-1/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
+
+Module self-instances :
+
+SCORE  COND   NAME                         
+ 25.00  25.00 uvm_custom_install_recording 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : uvm_custom_install_recording
+
+               Total   Covered  Percent
+Conditions          4        1    25.00
+Logical             4        1    25.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       60
+ EXPRESSION (vc_env_str != "\000")
+            -----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       63
+ EXPRESSION (file_handle != 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_custom_install_recording
+===============================================================================
+
+Instance :
+
+SCORE  COND   
+ 25.00  25.00 
+
+
+Instance's subtree :
+
+SCORE  COND   
+ 25.00  25.00 
+
+
+Module : 
+
+SCORE  COND   NAME                         
+ 25.00  25.00 uvm_custom_install_recording 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : uvm_custom_install_verdi_recording
+===============================================================================
+SCORE  COND   
+ 30.00  30.00 
+
+Source File(s) : 
+
+/home/synopsys/vcs-mx/O-2018.09-1/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
+
+Module self-instances :
+
+SCORE  COND   NAME                               
+ 30.00  30.00 uvm_custom_install_verdi_recording 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : uvm_custom_install_verdi_recording
+
+               Total   Covered  Percent
+Conditions         10        3    30.00
+Logical            10        3    30.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       133
+ EXPRESSION (env_vcs_home != "\000")
+            ------------1-----------
+
+-1- Status
+ 0  Not Covered
+ 1  Covered
+
+ LINE       136
+ EXPRESSION (env_vcs_uvm_home != "\000")
+            --------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       142
+ EXPRESSION (vc_env_str != "\000")
+            -----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       145
+ EXPRESSION (file_handle != 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       185
+ EXPRESSION (user_verbosity == 0)
+            ----------1----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_custom_install_verdi_recording
+===============================================================================
+
+Instance :
+
+SCORE  COND   
+ 30.00  30.00 
+
+
+Instance's subtree :
+
+SCORE  COND   
+ 30.00  30.00 
+
+
+Module : 
+
+SCORE  COND   NAME                               
+ 30.00  30.00 uvm_custom_install_verdi_recording 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : apb_slave
+===============================================================================
+SCORE  COND   
+ 55.56  55.56 
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../design/APB_slave.v
+
+Module self-instances :
+
+SCORE  COND   NAME       
+ 55.56  55.56 tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : apb_slave
+
+               Total   Covered  Percent
+Conditions          9        5    55.56
+Logical             9        5    55.56
+Non-Logical         0        0
+Event               0        0
+
+ LINE       46
+ EXPRESSION (psel && ((!penable)))
+             --1-    ------2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       52
+ EXPRESSION (((!psel)) || ((!penable)))
+             ----1----    ------2-----
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Not Covered
+
+ LINE       60
+ EXPRESSION (psel && penable)
+             --1-    ---2---
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  COND   
+ 55.56  55.56 
+
+
+Instance's subtree :
+
+SCORE  COND   
+ 55.56  55.56 
+
+
+Module : 
+
+SCORE  COND   NAME      
+ 55.56  55.56 apb_slave 
+
+
+Parent : 
+
+SCORE  COND   NAME   
+--     --     tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : tb_top
+===============================================================================
+SCORE  COND   
+--     --     
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../tb/tb_top.sv
+
+Module self-instances :
+
+SCORE  COND   NAME   
+--     --     tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top
+===============================================================================
+
+Instance :
+
+SCORE  COND   
+--     --     
+
+
+Instance's subtree :
+
+SCORE  COND   
+ 55.56  55.56 
+
+
+Module : 
+
+SCORE  COND   NAME   
+--     --     tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  COND   NAME 
+ 55.56  55.56 dut  
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

@@ -1,0 +1,15 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  TOGGLE 
+ 88.51  88.51 
+
+
+Total modules in report: 4
+-------------------------------------------------------------------------------
+SCORE  TOGGLE NAME                               
+  0.00   0.00 uvm_custom_install_verdi_recording 
+ 95.31  95.31 apb_if                             
+ 97.14  97.14 apb_slave                          
+100.00 100.00 tb_top                             
+

@@ -1,0 +1,15 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  COND   
+ 39.13  39.13 
+
+
+Total modules in report: 4
+-------------------------------------------------------------------------------
+SCORE  COND   NAME                               
+ 25.00  25.00 uvm_custom_install_recording       
+ 30.00  30.00 uvm_custom_install_verdi_recording 
+ 55.56  55.56 apb_slave                          
+--     --     tb_top                             
+

@@ -1,0 +1,16 @@
+Design Hierarchy
+
+
+----------------
+SCORE  COND          
+ 55.56  55.56 tb_top 
+  
+  ----------------
+  SCORE  COND       
+   55.56  55.56 dut 
+
+----------------
+SCORE  COND                                      
+ 25.00  25.00 uvm_custom_install_recording       
+ 30.00  30.00 uvm_custom_install_verdi_recording 
+

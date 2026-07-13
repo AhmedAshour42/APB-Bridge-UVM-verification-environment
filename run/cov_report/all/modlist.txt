@@ -1,0 +1,18 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 56.89  15.35  39.13  88.51  75.00  33.33  90.00 
+
+
+Total modules in report: 7
+-------------------------------------------------------------------------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                               
+  0.00 --     --     --     --     --       0.00 uvm_pkg                            
+ 13.69   5.21  30.00   0.00 --      19.57 --     uvm_custom_install_verdi_recording 
+ 28.94  31.82  25.00 --     --      30.00 --     uvm_custom_install_recording       
+ 85.54 100.00  55.56  97.14  75.00 100.00 --     apb_slave                          
+ 98.44 100.00 --      95.31 --     --     100.00 apb_if                             
+100.00 --     --     --     --     --     100.00 vcs_paramclassrepository           
+100.00 100.00 --     100.00 --     --     --     tb_top                             
+

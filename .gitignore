@@ -1,0 +1,22 @@
+# VCS/EDA tool outputs
+*.vpd
+*.fsdb
+*.tr
+csrc/
+simv*
+ucli.key
+vc_hdrs.h
+verdiLog/
+novas*
+
+# Compiled files
+*.o
+*.so
+*.a
+
+# Log files
+*.log
+compile.log
+
+# Work directories
+work/

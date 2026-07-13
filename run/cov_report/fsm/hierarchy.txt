@@ -1,0 +1,11 @@
+Design Hierarchy
+
+
+----------------
+SCORE  FSM           
+ 75.00  75.00 tb_top 
+  
+  ----------------
+  SCORE  FSM        
+   75.00  75.00 dut 
+

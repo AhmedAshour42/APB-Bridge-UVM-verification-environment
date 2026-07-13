@@ -1,0 +1,30 @@
+Dashboard
+
+Date: Fri Jul  3 19:01:36 2026
+
+User: ICer
+
+Version: O-2018.09-1
+Command line: urg -dir ./coverage.vdb -metric cond -format both -report ./cov_report/cond -log ./cov_report/cond.log 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  COND   
+ 39.13  39.13 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  COND   NAME                               
+ 55.56  55.56 tb_top                             
+ 25.00  25.00 uvm_custom_install_recording       
+ 30.00  30.00 uvm_custom_install_verdi_recording 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  COND   
+ 39.13  39.13 
+

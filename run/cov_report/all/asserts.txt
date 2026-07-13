@@ -1,0 +1,66 @@
+Assertions
+
+
+Assertions by Category
+           ASSERT PROPERTIES SEQUENCES
+Total          20          0         0
+Category 0     20          0         0
+
+-------------------------------------------------------------------------------
+
+Assertions by Severity
+           ASSERT PROPERTIES SEQUENCES
+Total          20          0         0
+Severity 0     20          0         0
+
+-------------------------------------------------------------------------------
+
+Summary for Assertions
+                 NUMBER PERCENT
+Total Number         20  100.00
+Uncovered             2   10.00
+Success              18   90.00
+Failure               1    5.00
+Incomplete            0    0.00
+Without Attempts      2   10.00
+
+-------------------------------------------------------------------------------
+
+Detail Report for Assertions
+
+Assertions Uncovered:
+                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
+
+Assertions Success:
+                                  ASSERTIONS                                   CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_top.apb_vif.PADDR_STABLE_AT_ACCESS_PHASE_A                                         0        0     7021           1562        0          0
+tb_top.apb_vif.PENABLE_AT_SETUP_PHASE_A                                               0        0     7021            781        0          0
+tb_top.apb_vif.PENABLE_ENTERING_SETUP_PHASE_A                                         0        0     7021            781        0          0
+tb_top.apb_vif.PENABLE_EXITING_SETUP_PHASE_A                                          0        0     7021            780        0          0
+tb_top.apb_vif.PENABLE_STABLE_AT_ACCESS_PHASE_A                                       0        0     7021           1562        0          0
+tb_top.apb_vif.PWDATA_STABLE_AT_ACCESS_PHASE_A                                        0        0     7021            528        0          0
+tb_top.apb_vif.PWRITE_STABLE_AT_ACCESS_PHASE_A                                        0        0     7021           1562        0          0
+tb_top.apb_vif.UNKNOWN_VALUE_PADDR_A                                                  0        0     7021           2343        0          0
+tb_top.apb_vif.UNKNOWN_VALUE_PENABLE_A                                                0        0     7021           2343        0          0
+tb_top.apb_vif.UNKNOWN_VALUE_PRDATA_A                                                 0        0     7021            515        2          0
+tb_top.apb_vif.UNKNOWN_VALUE_PREADY_A                                                 0        0     7021           2343        0          0
+tb_top.apb_vif.UNKNOWN_VALUE_PSEL_A                                                   0        0     7021           7007        0          0
+tb_top.apb_vif.UNKNOWN_VALUE_PSLVERR_A                                                0        0     7021            781        0          0
+tb_top.apb_vif.UNKNOWN_VALUE_PWDATA_A                                                 0        0     7021            792        0          0
+tb_top.apb_vif.UNKNOWN_VALUE_PWRITE_A                                                 0        0     7021           2343        0          0
+vcs_paramclassrepository.\apb_sequence_simple::body .unnamed$$_0                      0        0        1              1        0          0
+vcs_paramclassrepository.\apb_sequence_simple::body .unnamed$$_1                      0        0        1              1        0          0
+vcs_paramclassrepository.\uvm_component_name_check_visitor::visit .unnamed$$_0        0        0       46             46        0          0
+
+Assertions Failure:
+              ASSERTIONS              CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+tb_top.apb_vif.UNKNOWN_VALUE_PRDATA_A        0        0     7021            515        2          0
+
+Assertions Without Attempts:
+                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0        0              0        0          0
+uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
+
+

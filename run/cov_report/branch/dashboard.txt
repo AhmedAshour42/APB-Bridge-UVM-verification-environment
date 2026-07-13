@@ -1,0 +1,30 @@
+Dashboard
+
+Date: Fri Jul  3 19:01:36 2026
+
+User: ICer
+
+Version: O-2018.09-1
+Command line: urg -dir ./coverage.vdb -metric branch -format both -report ./cov_report/branch -log ./cov_report/branch.log 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  BRANCH 
+ 33.33  33.33 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  BRANCH NAME                               
+100.00 100.00 tb_top                             
+ 30.00  30.00 uvm_custom_install_recording       
+ 19.57  19.57 uvm_custom_install_verdi_recording 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  BRANCH 
+ 33.33  33.33 
+

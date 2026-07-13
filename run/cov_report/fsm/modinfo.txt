@@ -1,0 +1,132 @@
+===============================================================================
+Module : apb_slave
+===============================================================================
+SCORE  FSM    
+ 75.00  75.00 
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../design/APB_slave.v
+
+Module self-instances :
+
+SCORE  FSM    NAME       
+ 75.00  75.00 tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+FSM Coverage for Module : apb_slave
+Summary for FSM :: present_state
+            Total Covered Percent                         
+States      3     3       100.00  (Not included in score) 
+Transitions 4     3       75.00                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: present_state
+-------------------------------------------------------------------------------
+states Line No. Covered 
+ACCESS 55       Covered 
+IDLE   31       Covered 
+SETUP  47       Covered 
+
+transitions   Line No. Covered     
+ACCESS->IDLE  31       Covered     
+IDLE->SETUP   47       Covered     
+SETUP->ACCESS 55       Covered     
+SETUP->IDLE   31       Not Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  FSM    
+ 75.00  75.00 
+
+
+Instance's subtree :
+
+SCORE  FSM    
+ 75.00  75.00 
+
+
+Module : 
+
+SCORE  FSM    NAME      
+ 75.00  75.00 apb_slave 
+
+
+Parent : 
+
+SCORE  FSM    NAME   
+--     --     tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : tb_top
+===============================================================================
+SCORE  FSM    
+--     --     
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../tb/tb_top.sv
+
+Module self-instances :
+
+SCORE  FSM    NAME   
+--     --     tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top
+===============================================================================
+
+Instance :
+
+SCORE  FSM    
+--     --     
+
+
+Instance's subtree :
+
+SCORE  FSM    
+ 75.00  75.00 
+
+
+Module : 
+
+SCORE  FSM    NAME   
+--     --     tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  FSM    NAME 
+ 75.00  75.00 dut  
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

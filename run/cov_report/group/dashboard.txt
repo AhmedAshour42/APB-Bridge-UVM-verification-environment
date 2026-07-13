@@ -1,0 +1,22 @@
+Dashboard
+
+Date: Fri Jul  3 19:01:36 2026
+
+User: ICer
+
+Version: O-2018.09-1
+Command line: urg -dir ./coverage.vdb -metric group -format both -report ./cov_report/group -log ./cov_report/group.log 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  GROUP  
+ 71.19  71.19 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+ 71.19  89.20     1      
+

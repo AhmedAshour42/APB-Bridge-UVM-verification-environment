@@ -1,0 +1,16 @@
+Design Hierarchy
+
+
+----------------
+SCORE  BRANCH        
+100.00 100.00 tb_top 
+  
+  ----------------
+  SCORE  BRANCH     
+  100.00 100.00 dut 
+
+----------------
+SCORE  BRANCH                                    
+ 30.00  30.00 uvm_custom_install_recording       
+ 19.57  19.57 uvm_custom_install_verdi_recording 
+

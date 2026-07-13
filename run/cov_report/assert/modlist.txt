@@ -1,0 +1,15 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  ASSERT 
+ 90.00  90.00 
+
+
+Total modules in report: 4
+-------------------------------------------------------------------------------
+SCORE  ASSERT NAME                     
+  0.00   0.00 uvm_pkg                  
+100.00 100.00 vcs_paramclassrepository 
+100.00 100.00 apb_if                   
+--     --     tb_top                   
+

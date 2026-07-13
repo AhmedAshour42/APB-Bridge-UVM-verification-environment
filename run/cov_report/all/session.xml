@@ -1,0 +1,51 @@
+<session version="1.1" release="O-2018.09-1" timestp="2026-07-03 11:01:34 GMT">
+  <hvp>
+    <datadef>
+      <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="FSM" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Assert" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Line" value="72/469" />
+    <metric name="Cond" value="9/23" />
+    <metric name="Toggle" value="131/148" />
+    <metric name="FSM" value="3/4" />
+    <metric name="Branch" value="22/66" />
+    <metric name="Assert" value="15/15" />
+    <metric name="Group" value="71.1905%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="apb_pkg::apb_coverage::cover_reset">
+      <metric name="Group" value="50%" />
+    </scope>
+    <scope type="group" name="apb_pkg::apb_coverage::cover_item">
+      <metric name="Group" value="63.5714%" />
+    </scope>
+    <scope type="group" name="apb_pkg::apb_cover_index_wrapper#(8)::cover_index">
+      <metric name="Group" value="100%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+    <scorelist type="total" name="Design Hierarchy Assert">
+      <score name="Assert" value="15/15" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+    <scorelist type="total" name="Module List Assert">
+      <score name="Assert" value="18/20" />
+      <score name="Score" value="90.00" />
+    </scorelist>
+    <scorelist type="total" name="Assertion">
+      <score name="Assert" value="18/20" />
+      <score name="Score" value="90.00" />
+    </scorelist>
+  </scope>
+  </old_coverage>
+</session>

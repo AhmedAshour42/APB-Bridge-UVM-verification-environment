@@ -1,0 +1,12 @@
+Tests
+
+Total Coverage Summary 
+SCORE  GROUP  
+ 71.19  71.19 
+
+
+Total tests in report: 1
+-------------------------------------------------------------------------------
+Data from the following tests was used to generate this report
+coverage/run_20260703_190116 
+

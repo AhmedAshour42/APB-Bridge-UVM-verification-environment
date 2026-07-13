@@ -1,0 +1,729 @@
+===============================================================================
+Module : uvm_custom_install_verdi_recording
+===============================================================================
+SCORE  BRANCH 
+ 19.57  19.57 
+
+Source File(s) : 
+
+/home/synopsys/vcs-mx/O-2018.09-1/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
+
+Module self-instances :
+
+SCORE  BRANCH NAME                               
+ 19.57  19.57 uvm_custom_install_verdi_recording 
+
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uvm_custom_install_verdi_recording
+         Line No. Total Covered Percent 
+Branches          46    9       19.57   
+IF       125      2     1       50.00   
+IF       133      2     1       50.00   
+IF       136      2     1       50.00   
+IF       138      2     1       50.00   
+IF       142      4     1       25.00   
+IF       156      18    1       5.56    
+IF       201      9     1       11.11   
+IF       259      5     1       20.00   
+IF       280      2     1       50.00   
+
+
+125             if (p != null)
+                -1-  
+126                 rand_state = p.get_randstate();
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Covered     
+0   Not Covered 
+
+
+133             if (env_vcs_home!="")
+                -1-  
+134                 is_vcs_home_exist = 1;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Covered     
+0   Not Covered 
+
+
+136             if (env_vcs_uvm_home!="")
+                -1-  
+137                 is_vcs_uvm_home_exist = 1;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Covered     
+
+
+138             if (clp.get_arg_matches("+UVM_VPD_RECORD", tr_args))
+                -1-  
+139                 is_vpd_record = 1;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Covered     
+
+
+142             if (vc_env_str!="")begin
+                -1-  
+143                 sanity_file_name = {vc_env_str,"/etc/.sanity"};
+144                 file_handle = $fopen(sanity_file_name,"r");
+145                 if (file_handle!=0) begin
+                    -2-  
+146                     if (is_vpd_record)
+                        -3-  
+147                         is_sanity_exist = 0;
+                            ==>
+148                     else
+149                         is_sanity_exist = 1;
+                            ==>
+150                     $fclose(file_handle);
+151                 end
+                    MISSING_ELSE
+                    ==>
+152             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- Status      
+1   1   1   Not Covered 
+1   1   0   Not Covered 
+1   0   -   Not Covered 
+0   -   -   Covered     
+
+
+156             if (verdi_clp.is_verdi_trace_ral()) begin
+                -1-  
+157                 uvm_root r_obj;
+158                 // 9001338477
+159                 string verb_settings[$];
+160                 string verb_string;
+161                 int verb_count;
+162                 //
+163        
+164                 // 9001338477
+165                 verb_count = clp.get_arg_values("+UVM_VERBOSITY=",verb_settings);
+166                 if (verb_count > 0) begin
+                    -2-  
+167                     verb_string = verb_settings[0];
+168                     case(verb_string)
+                        -3-  
+169                      "UVM_NONE"    : user_verbosity = UVM_NONE;
+                         ==>
+170                      "NONE"        : user_verbosity = UVM_NONE;
+                         ==>
+171                      "UVM_LOW"     : user_verbosity = UVM_LOW;
+                         ==>
+172                      "LOW"         : user_verbosity = UVM_LOW;
+                         ==>
+173                      "UVM_MEDIUM"  : user_verbosity = UVM_MEDIUM;
+                         ==>
+174                      "MEDIUM"      : user_verbosity = UVM_MEDIUM;
+                         ==>
+175                      "UVM_HIGH"    : user_verbosity = UVM_HIGH;
+                         ==>
+176                      "HIGH"        : user_verbosity = UVM_HIGH;
+                         ==>
+177                      "UVM_FULL"    : user_verbosity = UVM_FULL;
+                         ==>
+178                      "FULL"        : user_verbosity = UVM_FULL;
+                         ==>
+179                      "UVM_DEBUG"   : user_verbosity = UVM_DEBUG;
+                         ==>
+180                      "DEBUG"       : user_verbosity = UVM_DEBUG;
+                         ==>
+181                      default       : begin
+182                        user_verbosity = verb_string.atoi();
+183                        if(user_verbosity > 0)
+                           -4-  
+184                           uvm_report_info("NSTVERB", $sformatf("Non-standard verbosity value, using provided '%0d'.", user_verbosity), UVM_NONE);
+                              ==>
+                              MISSING_ELSE
+                              ==>
+185                        if(user_verbosity == 0) begin
+                           -5-  
+186                           user_verbosity = UVM_MEDIUM;
+                              ==>
+187                           uvm_report_warning("ILLVERB", "Illegal verbosity value, using default of UVM_MEDIUM.", UVM_NONE);
+188                        end
+                           MISSING_ELSE
+                           ==>
+189                      end
+190                    endcase
+191                 end
+                    MISSING_ELSE
+                    ==>
+192                 //
+193                 r_obj = uvm_root::get();
+194                 r_obj.set_report_id_verbosity("RegModel", UVM_HIGH);
+195                 r_obj.set_report_id_verbosity("uvm_reg_map", UVM_FULL);
+196             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3-           -4- -5- Status      
+1   1   "UVM_NONE"    -   -   Not Covered 
+1   1   "NONE"        -   -   Not Covered 
+1   1   "UVM_LOW"     -   -   Not Covered 
+1   1   "LOW"         -   -   Not Covered 
+1   1   "UVM_MEDIUM"  -   -   Not Covered 
+1   1   "MEDIUM"      -   -   Not Covered 
+1   1   "UVM_HIGH"    -   -   Not Covered 
+1   1   "HIGH"        -   -   Not Covered 
+1   1   "UVM_FULL"    -   -   Not Covered 
+1   1   "FULL"        -   -   Not Covered 
+1   1   "UVM_DEBUG"   -   -   Not Covered 
+1   1   "DEBUG"       -   -   Not Covered 
+1   1   default       1   -   Not Covered 
+1   1   default       0   -   Not Covered 
+1   1   default       -   1   Not Covered 
+1   1   default       -   0   Not Covered 
+1   0   -             -   -   Not Covered 
+0   -   -             -   -   Covered     
+
+
+201             if ((clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&clp.get_arg_matches("+UVM_VERDI_TRACE", tr_args))
+                -1-  
+202                 ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&(env_str=="verdi"))
+203                 ||verdi_clp.is_verdi_trace_fac()||verdi_clp.is_verdi_trace_msg()||verdi_clp.is_verdi_trace_uvm_aware()
+204                 ||verdi_clp.is_verdi_trace_ral()||verdi_clp.is_verdi_trace_dht()
+205                 ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args) && verdi_clp.is_minus_gui_verdi())
+206                 ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&is_sanity_exist)
+207                 ||verdi_clp.is_verdi_trace_ralwave()||verdi_clp.is_verdi_trace_compwave())
+208             begin
+209        `else
+210             if ((clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&clp.get_arg_matches("+UVM_VERDI_TRACE", tr_args))
+211                 ||verdi_clp.is_verdi_trace_fac()||verdi_clp.is_verdi_trace_msg()
+212                 ||verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_ral()
+213                 ||verdi_clp.is_verdi_trace_dht())
+214             begin
+215        `endif
+216               static verdi_report_catcher _verdi_catcher;
+217        
+218               _verdi_catcher = new();
+219               uvm_report_cb::add(null,_verdi_catcher);
+220               if (verdi_clp.is_verdi_trace_compwave()||verdi_clp.is_verdi_trace_dht()
+                  -2-  
+221                   ||verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_ral()) begin
+222                   uvm_dhier_component dhier_comp;
+223        
+224                   dhier_comp = new("DHIER_COMP", uvm_root::get());
+                      ==>
+225               end
+                  MISSING_ELSE
+                  ==>
+226        `ifdef UVM_VERDI_RALWAVE
+227               if (verdi_clp.is_verdi_trace_ralwave()) begin
+228                   if (is_vcs_uvm_home_exist)
+229                       pli_inst.dump_class_object_by_file("${VCS_UVM_HOME}/verdi/register.config");
+230                   else if (is_vcs_home_exist)
+231                       pli_inst.dump_class_object_by_file("${VCS_HOME}/etc/uvm-1.2/verdi/register.config");
+232               end
+233        `endif
+234        `ifndef UVM_VERDI_NO_COMPWAVE
+235        `ifdef VCS
+236               if (verdi_clp.is_verdi_trace_compwave()) begin
+                  -3-  
+237                   if (is_vcs_uvm_home_exist)
+                      -4-  
+238                       pli_inst.dump_comp_object_by_file("${VCS_UVM_HOME}/verdi/component.config");
+                          ==>
+239                   else if (is_vcs_home_exist)
+                           -5-  
+240                       pli_inst.dump_comp_object_by_file("${VCS_HOME}/etc/uvm-1.2/verdi/component.config");
+                          ==>
+                          MISSING_ELSE
+                          ==>
+241               end
+                  MISSING_ELSE
+                  ==>
+242        `endif
+243        `endif
+244               if (verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_fac()) begin
+                  -6-  
+245                   factory = cs.get_factory();
+                      ==>
+246        `ifndef UVM_VERDI_NO_FACTORY_RECORDING
+247                   // create new factory
+248                   verdi_factory = new();
+249                   // set the delegate
+250                   verdi_factory.delegate=factory;
+251                   // enable new factory
+252                   cs.set_factory(verdi_factory);
+253        `endif
+254               end
+                  MISSING_ELSE
+                  ==>
+255             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- -4- -5- -6- Status      
+1   1   -   -   -   -   Not Covered 
+1   0   -   -   -   -   Not Covered 
+1   -   1   1   -   -   Not Covered 
+1   -   1   0   1   -   Not Covered 
+1   -   1   0   0   -   Not Covered 
+1   -   0   -   -   -   Not Covered 
+1   -   -   -   -   1   Not Covered 
+1   -   -   -   -   0   Not Covered 
+0   -   -   -   -   -   Covered     
+
+
+259             if ((clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&clp.get_arg_matches("+UVM_VERDI_TRACE", tr_args))
+                -1-  
+260                 ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&(env_str=="verdi"))
+261                 ||verdi_clp.is_verdi_trace_tlm()
+262                 ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&verdi_clp.is_minus_gui_verdi())
+263                 ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&is_sanity_exist))
+264             begin
+265        `else
+266             if ((clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&clp.get_arg_matches("+UVM_VERDI_TRACE", tr_args))
+267                 ||verdi_clp.is_verdi_trace_tlm())
+268             begin
+269        `endif
+270                 verdi_db = new();
+271                 cs.set_default_tr_database(verdi_db);
+272                 if (clp.get_arg_matches("+UVM_DISABLE_AUTO_COMPONENT", tr_args)) begin
+                    -2-  
+273                     `uvm_info("VERDI_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM)
+                        -3-                                                                                                                                                                                           
+                        ==>
+                        MISSING_ELSE
+                        ==>
+274                 end
+275                 else begin
+276                     `uvm_info("VERDI_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM)
+                        -4-                                                                                                                                                                                                                                     
+                        ==>
+                        MISSING_ELSE
+                        ==>
+277                     uvm_config_db#(uvm_bitstream_t)::set(uvm_root::get(), "*", "recording_detail", UVM_FULL);
+278                 end
+279             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   1   1   -   Not Covered 
+1   1   0   -   Not Covered 
+1   0   -   1   Not Covered 
+1   0   -   0   Not Covered 
+0   -   -   -   Covered     
+
+
+280             if (p != null)
+                -1-  
+281                 p.set_randstate(rand_state);
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Covered     
+0   Not Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_custom_install_verdi_recording
+===============================================================================
+
+Instance :
+
+SCORE  BRANCH 
+ 19.57  19.57 
+
+
+Instance's subtree :
+
+SCORE  BRANCH 
+ 19.57  19.57 
+
+
+Module : 
+
+SCORE  BRANCH NAME                               
+ 19.57  19.57 uvm_custom_install_verdi_recording 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : uvm_custom_install_recording
+===============================================================================
+SCORE  BRANCH 
+ 30.00  30.00 
+
+Source File(s) : 
+
+/home/synopsys/vcs-mx/O-2018.09-1/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
+
+Module self-instances :
+
+SCORE  BRANCH NAME                         
+ 30.00  30.00 uvm_custom_install_recording 
+
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uvm_custom_install_recording
+         Line No. Total Covered Percent 
+Branches          10    3       30.00   
+IF       60       3     1       33.33   
+IF       70       2     1       50.00   
+IF       77       5     1       20.00   
+
+
+60              if (vc_env_str!="")begin
+                -1-  
+61                  sanity_file_name = {vc_env_str,"/etc/.sanity"};
+62                  file_handle = $fopen(sanity_file_name,"r");
+63                  if (file_handle!=0) begin
+                    -2-  
+64                      is_sanity_exist = 1;
+                        ==>
+65                      $fclose(file_handle);
+66                  end
+                    MISSING_ELSE
+                    ==>
+67              end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Covered     
+
+
+70              if (clp.get_arg_matches("+UVM_LOG_RECORD", tr_args) && (!clp.get_arg_matches("+UVM_VERDI_TRACE", tr_args) 
+                -1-  
+71                                                                     && (env_str != "verdi") && !is_sanity_exist)) begin
+72                static vcs_smartlog_catcher _vcs_catcher = new();
+73                uvm_report_cb::add(null,_vcs_catcher);
+                  ==>
+74              end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Covered     
+
+
+77              if (clp.get_arg_matches("+UVM_TR_RECORD", tr_args) && (!clp.get_arg_matches("+UVM_VERDI_TRACE", tr_args)
+                -1-  
+78                                                                     && (env_str != "verdi")&& !is_sanity_exist)) begin
+79               vcs_db = new();
+80               cs.set_default_tr_database(vcs_db);
+81               if (clp.get_arg_matches("+UVM_DISABLE_AUTO_COMPONENT", tr_args)) begin
+                 -2-  
+82         	 `uvm_info("VCS_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM)
+           	 -3-                                                                                                                                                                                         
+           	 ==>
+           	 MISSING_ELSE
+           	 ==>
+83               end
+84               else begin
+85         	 `uvm_info("VCS_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM)
+           	 -4-                                                                                                                                                                                                                                   
+           	 ==>
+           	 MISSING_ELSE
+           	 ==>
+86         	  uvm_config_db#(uvm_bitstream_t)::set(uvm_root::get(), "*", "recording_detail", UVM_FULL);
+87               end
+88              end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   1   1   -   Not Covered 
+1   1   0   -   Not Covered 
+1   0   -   1   Not Covered 
+1   0   -   0   Not Covered 
+0   -   -   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_custom_install_recording
+===============================================================================
+
+Instance :
+
+SCORE  BRANCH 
+ 30.00  30.00 
+
+
+Instance's subtree :
+
+SCORE  BRANCH 
+ 30.00  30.00 
+
+
+Module : 
+
+SCORE  BRANCH NAME                         
+ 30.00  30.00 uvm_custom_install_recording 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : apb_slave
+===============================================================================
+SCORE  BRANCH 
+100.00 100.00 
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../design/APB_slave.v
+
+Module self-instances :
+
+SCORE  BRANCH NAME       
+100.00 100.00 tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : apb_slave
+         Line No. Total Covered Percent 
+Branches          10    10      100.00  
+IF       30       2     2       100.00  
+CASE     44       8     8       100.00  
+
+
+30                 if (!presetn)
+                   -1-  
+31                     present_state <= IDLE;
+                       ==>
+32                 else
+33                     present_state <= next_state;
+                       ==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+44                 case (present_state)
+                   -1-  
+45                     IDLE: begin
+46                         if (psel && !penable) begin
+                           -2-  
+47                             next_state = SETUP;
+                               ==>
+48                         end
+                           MISSING_ELSE
+                           ==>
+49                     end
+50         
+51                     SETUP: begin
+52                         if (!psel || !penable) begin
+                           -3-  
+53                             next_state = IDLE;
+                               ==>
+54                         end else begin
+55                             next_state = ACCESS;
+                               ==>
+56                         end
+57                     end
+58         
+59                     ACCESS: begin
+60                         if (psel && penable) begin
+                           -4-  
+61                             pready  = 1'b1;
+62                             pslverr = 1'b0;
+63         
+64                             if (pwrite) begin
+                               -5-  
+65                                 mem[paddr] = pwdata;      // Write
+                                   ==>
+66                             end else begin
+67                                 prdata = mem[paddr];      // Read
+                                   ==>
+68                             end
+69                         end else begin
+70                             next_state = IDLE;
+                               ==>
+71                         end
+72                     end
+73         
+74                     default: begin
+75                         next_state = IDLE;
+                           ==>
+
+Branches:
+
+-1-     -2- -3- -4- -5- Status  
+IDLE    1   -   -   -   Covered 
+IDLE    0   -   -   -   Covered 
+SETUP   -   1   -   -   Covered 
+SETUP   -   0   -   -   Covered 
+ACCESS  -   -   1   1   Covered 
+ACCESS  -   -   1   0   Covered 
+ACCESS  -   -   0   -   Covered 
+default -   -   -   -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  BRANCH 
+100.00 100.00 
+
+
+Instance's subtree :
+
+SCORE  BRANCH 
+100.00 100.00 
+
+
+Module : 
+
+SCORE  BRANCH NAME      
+100.00 100.00 apb_slave 
+
+
+Parent : 
+
+SCORE  BRANCH NAME   
+--     --     tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : tb_top
+===============================================================================
+SCORE  BRANCH 
+--     --     
+
+Source File(s) : 
+
+/home/ICer/Documents/APB_Bridge/run/../tb/tb_top.sv
+
+Module self-instances :
+
+SCORE  BRANCH NAME   
+--     --     tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top
+===============================================================================
+
+Instance :
+
+SCORE  BRANCH 
+--     --     
+
+
+Instance's subtree :
+
+SCORE  BRANCH 
+100.00 100.00 
+
+
+Module : 
+
+SCORE  BRANCH NAME   
+--     --     tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  BRANCH NAME 
+100.00 100.00 dut  
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

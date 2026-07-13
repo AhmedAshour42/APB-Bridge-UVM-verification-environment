@@ -1,0 +1,29 @@
+Dashboard
+
+Date: Fri Jul  3 19:01:35 2026
+
+User: ICer
+
+Version: O-2018.09-1
+Command line: urg -dir ./coverage.vdb -metric tgl -format both -report ./cov_report/tgl -log ./cov_report/tgl.log 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  TOGGLE 
+ 88.51  88.51 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  TOGGLE NAME                               
+ 96.32  96.32 tb_top                             
+  0.00   0.00 uvm_custom_install_verdi_recording 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  TOGGLE 
+ 88.51  88.51 
+

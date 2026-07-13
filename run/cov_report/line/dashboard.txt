@@ -1,0 +1,30 @@
+Dashboard
+
+Date: Fri Jul  3 19:01:35 2026
+
+User: ICer
+
+Version: O-2018.09-1
+Command line: urg -dir ./coverage.vdb -metric line -format both -report ./cov_report/line -log ./cov_report/line.log 
+
+Number of tests: 1
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   
+ 15.35  15.35 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   NAME                               
+100.00 100.00 tb_top                             
+ 31.82  31.82 uvm_custom_install_recording       
+  5.21   5.21 uvm_custom_install_verdi_recording 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   
+ 15.35  15.35 
+
